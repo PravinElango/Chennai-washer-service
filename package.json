@@ -3,11 +3,13 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "engines": { "node": ">=20 <23" },
+  "engines": {
+    "node": ">=20.9 <23"
+  },
   "scripts": {
     "dev": "vite",
     "predev": "node scripts/generate-seo.mjs",
-    "prebuild": "node scripts/generate-seo.mjs && node scripts/check-locales.mjs && node scripts/check-testimonials.mjs && node scripts/og-image.mjs",
+    "prebuild": "node scripts/generate-seo.mjs && node scripts/check-locales.mjs && node scripts/og-image.mjs",
     "build": "vite build",
     "preview": "vite preview"
   },
@@ -19,7 +21,7 @@
     "react-dom": "18.3.1"
   },
   "devDependencies": {
-    "sharp": "0.33.5",
-    "vite": "6.4.1"
+    "sharp": "0.35.6",
+    "vite": "6.4.6"
   }
 }

@@ -12,8 +12,8 @@ export const business = {
   cityTamil: 'சென்னை',
   cityLocativeTamil: 'சென்னையில்',
   brandCoverage: {
-    en: 'All major brands',
-    ta: 'முக்கிய பிராண்டுகள்',
+    en: 'All brands we service',
+    ta: 'நாங்கள் சேவை வழங்கும் அனைத்து பிராண்டுகளும்',
   },
   machineTypes: {
     en: ['Top-load', 'Front-load', 'Semi-automatic', 'Fully automatic'],
@@ -31,10 +31,10 @@ export const business = {
     full: 'No. 10, Perumal Koil Street, SV Koil Street, Ambattur, Chennai, Tamil Nadu 600053',
   },
   // TODO: client to confirm
-  email: 'contact@chennaiwashercre.in',
+  email: '',
+  showEmail: false,
   showUdyam: false,
-  udyamNumber: 'UDYAM-TN-24-0022232',
-  udyamLabel: 'Udyam-registered micro enterprise',
+  udyamNumber: '',
   seo: {
     title: 'Washing Machine Repair in {city} | {availabilitySeo} Home Service | {name}',
     description: 'Washing machine repair and installation at your home, {serviceArea}, {availability}. {machineTypesMeta}. Call or WhatsApp {phone}.',

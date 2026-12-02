@@ -4,7 +4,7 @@ A bilingual, frontend-only landing page for washing machine repair and installat
 
 ## Run locally
 
-Use Node 20 or later:
+Use Node 20.9+ or Node 22:
 
 ```sh
 npm install
@@ -18,14 +18,13 @@ npm run build
 npm run preview
 ```
 
-The deployable site is written to `dist/`. The build prints a reminder for each testimonial entry that is still marked as a sample.
+The deployable site is written to `dist/`.
 
 ## Update the site
 
 - **Business details, phone links, address, availability, machine types, service coverage and SEO facts:** `src/config/business.js`. The listed street address is currently the client-supplied address.
-- **Brand text chips:** `src/config/brands.js`. The site uses the names as plain text with one neutral style.
-- **Service localities:** `src/config/areas.js`.
-- **Testimonials:** `src/config/testimonials.js`. Replace every sample with a real, consented customer statement before launch and set `isSample: false`. The sample label and section note disappear when no samples remain.
+- **Brand chips and WhatsApp brand choices:** `src/config/brands.js`. The page lists the brands the client says are serviced. Names are plain text; manufacturer logos are not used.
+- **Customer reviews:** none are shown. Add only authentic, consented reviews; do not invent customer quotes or a customer count.
 - **English and Tamil copy:** `src/i18n/en.js` and `src/i18n/ta.js`. Keep the keys aligned. Language selection follows `?lang=ta` when supplied, then a browser preference when available, and otherwise English.
 - **Visual styling:** `src/styles/`. The page uses self-hosted Sora, Inter and Noto Sans Tamil font files.
 
@@ -41,7 +40,7 @@ VITE_GADS_CALL_LABEL=call-conversion-label
 VITE_GADS_WHATSAPP_LABEL=whatsapp-conversion-label
 ```
 
-Use the labels from the matching Google Ads conversion actions. The build generates `public/_headers`; when `VITE_GADS_ID` is present, its Content Security Policy permits the Google tag hosts and requests used by the tag. Review that generated policy against the current tag implementation before launch. If a future tag needs more hosts, add only those required hosts to the policy generator in `scripts/generate-seo.mjs`. Rebuild and deploy after changing the variables. The site itself has no forms, does not store contact details, and does not set its own cookies. The privacy text explains that an enabled Google tag may use cookies.
+Use the labels from the matching Google Ads conversion actions. The build generates `public/_headers`; when `VITE_GADS_ID` is present, its Content Security Policy permits the Google tag hosts and requests used by the tag. Review that generated policy against the current tag implementation before launch. If a future tag needs more hosts, add only those required hosts to the policy generator in `scripts/generate-seo.mjs`. Rebuild and deploy after changing the variables. The WhatsApp request composer keeps service choices in page memory only: it does not ask for a name, phone number, or full address, and does not save entries on this website. Continuing opens WhatsApp with a message for the user to review. The privacy text explains that an enabled Google tag may use cookies.
 
 ## Deploy to Netlify
 
@@ -54,9 +53,9 @@ The site uses a canonical URL and sitemap from `business.siteUrl` in `src/config
 
 ## Content and policy review
 
-The layout, illustrations and component copy were made for this page; no reference-site logos or images are included. The English copy follows the business brief, while the Tamil copy was restored from an attachment whose Tamil text was corrupted and should be proofread. Sample testimonials are explicitly marked and should not be used as real reviews.
+The layout, illustrations and component copy were made for this page; no reference-site logos or images are included. The English and Tamil copy was written for this site; have a Tamil speaker proofread the Tamil wording before launch. No customer reviews or customer-count claims are shown because none were supplied.
 
-Google Ads reviews the usefulness and originality of the destination, the accuracy of claims, destination accessibility, business identity and how third-party marks are used. This implementation provides service details and direct contact actions, states that the business is independent, and does not show ratings or unverified service claims. A source-code review cannot promise that every external similarity checker will return zero matches or that an ad will be approved; final review also depends on the live destination, the ad account, advertiser verification, the ad text and the business documents.
+Google Ads reviews the usefulness and originality of the destination, the accuracy of claims, destination accessibility, business identity and how third-party marks are used. This implementation provides service details and direct contact actions, states that the business is independent, and shows no fabricated reviews or customer counts. Verify all client-supplied service and business details before publishing. A source-code review cannot promise that every external similarity checker will return zero matches or that an ad will be approved; final review also depends on the live destination, the ad account, advertiser verification, the ad text and the business documents.
 
 **Resolve the trademark and rates question before launch:** the page lists manufacturer names, but the ad copy was not supplied. Google Ads' trademark policy says that when an ad uses a mark and the landing page is primarily dedicated to facilitating corresponding services, the page must provide a clear way to purchase, show commercial information such as rates, and make clear whether the advertiser is a reseller or informational site. The brief says not to publish rates. Keep manufacturer marks out of ad copy until Google Ads support reviews this call-first setup; this implementation cannot establish whether the no-rate page meets that policy condition.
 
@@ -70,9 +69,10 @@ Policy references:
 ## Pre-launch checklist
 
 - [ ] Confirm the business name, address, phone, coverage and stated availability against business records and the Ads advertiser identity.
-- [ ] Replace the placeholder email in `src/config/business.js`.
+- [ ] Confirm the Udyam registration number and certificate address match this business before adding the number and setting `showUdyam: true`.
+- [ ] Add a verified business email and set `showEmail: true` if the client wants it public.
 - [ ] Confirm the exact street address (see the mismatch below).
-- [ ] Replace sample testimonials with real, consented customer quotes and set `isSample: false`.
+- [ ] Publish customer reviews only when authentic text and permission to publish are available.
 - [ ] Have a Tamil speaker proofread all Tamil copy and the legal text.
 - [ ] Confirm the phone number answers calls and WhatsApp 24×7.
 - [ ] Confirm the final URL of the ad's landing page matches the domain in the ad.
@@ -87,7 +87,8 @@ Policy references:
 - The Udyam certificate is reported to show a different address: No. 14, Perumal Koil Street, Shanthi Valluvar Nagar, Ambattur/Oragadam, 600053. Confirm which address belongs on the landing page and business profile before the campaign runs.
 - The phone number is assumed to support both calls and WhatsApp, and the stated 24×7 availability and Chennai-wide coverage are assumed to be accurate. Confirm these with the client.
 - The email is a placeholder pending client confirmation.
-- There are no real customer reviews in the supplied facts. The visible examples are placeholders, clearly identified as samples, and must be replaced before publication.
-- `showUdyam` is off by default. If enabled, only the brief's short registration description appears in the footer.
+- No real customer reviews were supplied, so no reviews or customer-count claims are shown.
+- The Udyam claim and number are omitted because the reported certificate address differs from the site address. Add the number only after confirming the certificate belongs to this business and resolving the address.
+- The unconfirmed email is omitted from the public page until verified.
 - No analytics or advertising tag is assumed to be enabled until the client supplies the Ads ID and conversion labels.
 - The legal copy is a draft for client/legal review, not legal advice.

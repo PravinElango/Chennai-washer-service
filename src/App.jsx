@@ -1,21 +1,21 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { business } from './config/business.js';
 import { brands } from './config/brands.js';
-import { areas } from './config/areas.js';
-import { testimonials } from './config/testimonials.js';
 import { useLanguage } from './i18n/LanguageContext.jsx';
 import { useReducedMotion } from './hooks/useReducedMotion.js';
-import { buildWhatsAppLink } from './utils/links.js';
 import { initializeTracking, trackConversion } from './utils/analytics.js';
+import { WhatsAppComposerContext } from './context/WhatsAppComposerContext.jsx';
 import Icon from './components/Icon.jsx';
 import Logo from './components/Logo.jsx';
 import LegalModal from './components/LegalModal.jsx';
 import LanguageToggle from './components/LanguageToggle.jsx';
+import WhatsAppAction from './components/WhatsAppAction.jsx';
+import WhatsAppRequest from './components/WhatsAppRequest.jsx';
 
 const Chatbot = lazy(() => import('./components/Chatbot/Chatbot.jsx'));
 
 const serviceIcons = ['repair', 'setup', 'spin', 'drop', 'power', 'sound', 'panel', 'door'];
-const trustIcons = ['clock', 'pin', 'brands', 'home'];
+const trustIcons = ['clock', 'pin', 'brands', 'check'];
 const whyIcons = ['clock', 'pin', 'brands', 'setup', 'message'];
 
 function ActionLink({ kind, href, children, className, ariaLabel, onClick }) {
@@ -40,12 +40,6 @@ function ActionLink({ kind, href, children, className, ariaLabel, onClick }) {
 
 function CallLink({ children, className = 'text-link', ariaLabel }) {
   return <ActionLink kind="call" href={business.phoneHref} className={className} ariaLabel={ariaLabel}>{children}</ActionLink>;
-}
-
-function WhatsappLink({ children, className = 'text-link', message, ariaLabel }) {
-  const { t, format } = useLanguage();
-  const href = useMemo(() => buildWhatsAppLink(format(message || t.whatsappMessage, { brand: '__', problem: '__', area: '__' })), [format, message, t.whatsappMessage]);
-  return <ActionLink kind="whatsapp" href={href} className={className} ariaLabel={ariaLabel}>{children}</ActionLink>;
 }
 
 function WashingMachineArt() {
@@ -109,7 +103,7 @@ function Hero() {
           <p className="hero-lede">{format(t.hero.body, { availability: business.availability, serviceArea: business.serviceArea })}</p>
           <div className="hero-actions">
             <CallLink className="button button--call"><Icon name="arrow" />{format(t.hero.call, { phone: business.phoneDisplay })}</CallLink>
-            <WhatsappLink className="button button--whatsapp"><Icon name="message" />{t.hero.whatsapp}</WhatsappLink>
+            <WhatsAppAction className="button button--whatsapp"><Icon name="message" />{t.hero.whatsapp}</WhatsAppAction>
           </div>
           <div className="hero-bottomline">
             <span className="availability-badge"><Icon name="clock" />{format(t.hero.open, { availability: business.availability, serviceArea: business.serviceArea })}</span>
@@ -124,10 +118,13 @@ function Hero() {
 
 function TrustStrip() {
   const { t, format } = useLanguage();
+  const trustItems = business.showUdyam
+    ? [...t.trust.slice(0, 3), `${t.footer.udyam}: ${business.udyamNumber}`]
+    : t.trust;
   return (
     <div className="trust-strip" aria-label={format(t.hero.eyebrow)}>
       <div className="trust-inner wrap">
-        {t.trust.map((item, index) => (
+        {trustItems.map((item, index) => (
           <div className="trust-item" key={item}><span className="trust-icon"><Icon name={trustIcons[index]} /></span><span>{format(item)}</span></div>
         ))}
       </div>
@@ -151,9 +148,6 @@ function Services() {
               <span className="service-icon"><Icon name={serviceIcons[index]} /></span>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
-              <CallLink className="card-link" ariaLabel={`${t.services.call}: ${item.title}`}>
-                {t.services.call}<Icon name="arrow" />
-              </CallLink>
             </article>
           ))}
         </div>
@@ -174,14 +168,14 @@ function Symptoms() {
         </div>
         <div className="symptom-grid" data-reveal>
           {t.symptoms.items.map((symptom) => (
-            <WhatsappLink
+            <WhatsAppAction
               className="symptom-chip"
               key={symptom}
-              message={t.whatsappMessage.replace('{brand}', '__').replace('{problem}', symptom).replace('{area}', '__')}
+              problem={symptom}
               ariaLabel={format(t.symptoms.iconLabel, { symptom })}
             >
               <span className="symptom-dot" />{symptom}<Icon name="arrow" />
-            </WhatsappLink>
+            </WhatsAppAction>
           ))}
         </div>
       </div>
@@ -191,7 +185,8 @@ function Symptoms() {
 
 function BrandMarquee() {
   const { t, format } = useLanguage();
-  const rows = [brands.slice(0, 13), brands.slice(13)];
+  const midpoint = Math.ceil(brands.length / 2);
+  const rows = [brands.slice(0, midpoint), brands.slice(midpoint)];
   return (
     <section className="section brand-section section-aqua-soft" id="brands" aria-labelledby="brands-heading">
       <div className="wrap">
@@ -240,7 +235,7 @@ function Steps() {
 }
 
 function ServiceAreas() {
-  const { language, t, format } = useLanguage();
+  const { t, format } = useLanguage();
   return (
     <section className="section section-cream" id="areas" aria-labelledby="areas-heading">
       <div className="wrap area-layout">
@@ -248,14 +243,15 @@ function ServiceAreas() {
           <span className="area-pin"><Icon name="pin" /></span>
           <p className="eyebrow">{t.areas.eyebrow}</p>
           <h2 id="areas-heading">{format(t.areas.title)}</h2>
-          <p>{format(t.areas.intro)}</p>
+          <p>{format(t.areas.intro, { serviceArea: business.serviceArea })}</p>
           <CallLink className="text-link">{t.callShort}<Icon name="arrow" /></CallLink>
         </div>
-        <div className="area-content" data-reveal>
-          <ul className="area-cloud" aria-label={t.areas.listLabel}>
-            {areas.map((area) => <li className="area-chip" key={area.en}>{area[language]}</li>)}
-          </ul>
-          <p className="area-note"><Icon name="check" />{format(t.areas.note)}</p>
+        <div className="area-coverage-card" data-reveal>
+          <span className="area-pin"><Icon name="pin" /></span>
+          <p className="eyebrow">{t.areas.coverageLabel}</p>
+          <h3>{business.serviceArea}</h3>
+          <p className="area-note"><Icon name="check" />{t.areas.note}</p>
+          <WhatsAppAction className="button button--whatsapp">{t.areas.messageAction}<Icon name="message" /></WhatsAppAction>
         </div>
       </div>
     </section>
@@ -284,29 +280,26 @@ function WhyChooseUs() {
   );
 }
 
-function Testimonials() {
-  const { language, t, format } = useLanguage();
-  const showSampleCaption = testimonials.some((item) => item.isSample);
+function RequestGuide() {
+  const { t } = useLanguage();
   return (
-    <section className="section section-aqua-soft" aria-labelledby="testimonials-heading">
+    <section className="section section-aqua-soft" aria-labelledby="request-guide-heading">
       <div className="wrap">
-        <div className="section-heading" data-reveal>
-          <p className="eyebrow">{t.testimonials.eyebrow}</p>
-          <h2 id="testimonials-heading">{t.testimonials.title}</h2>
-          {showSampleCaption && <p className="sample-caption">{t.testimonials.caption}</p>}
-        </div>
-        <div className="testimonial-grid">
-          {testimonials.map((item) => (
-            <article className="testimonial-card" key={item.id} aria-label={format(t.testimonials.itemLabel, { name: item[language === 'en' ? 'nameEn' : 'nameTa'], area: item[language === 'en' ? 'areaEn' : 'areaTa'] })} data-reveal>
-              {item.isSample && <span className="sample-badge">{t.testimonials.sample}</span>}
-              <span className="quote-mark" aria-hidden="true">“</span>
-              <blockquote>{item[language === 'en' ? 'textEn' : 'textTa']}</blockquote>
-              <div className="testimonial-person">
-                <span className="person-avatar"><Icon name="home" /></span>
-                <span><strong>{item[language === 'en' ? 'nameEn' : 'nameTa']}</strong><span>{item[language === 'en' ? 'areaEn' : 'areaTa']}</span></span>
-              </div>
-            </article>
-          ))}
+        <div className="request-guide" data-reveal>
+          <div className="request-guide-copy">
+            <p className="eyebrow">{t.requestGuide.eyebrow}</p>
+            <h2 id="request-guide-heading">{t.requestGuide.title}</h2>
+            <p>{t.requestGuide.intro}</p>
+            <WhatsAppAction className="button button--whatsapp"><Icon name="message" />{t.requestGuide.action}</WhatsAppAction>
+          </div>
+          <ul className="request-guide-list">
+            {t.requestGuide.items.map((item, index) => (
+              <li key={item.title}>
+                <span>{`0${index + 1}`}</span>
+                <div><strong>{item.title}</strong><p>{item.body}</p></div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -352,7 +345,7 @@ function FinalCta() {
         </div>
         <div className="final-cta-actions">
           <CallLink className="button button--call button--large"><Icon name="arrow" />{format(t.finalCta.call, { phone: business.phoneDisplay })}</CallLink>
-          <WhatsappLink className="button button--whatsapp button--large"><Icon name="message" />{t.finalCta.whatsapp}</WhatsappLink>
+          <WhatsAppAction className="button button--whatsapp button--large"><Icon name="message" />{t.finalCta.whatsapp}</WhatsAppAction>
         </div>
       </div>
     </section>
@@ -367,13 +360,13 @@ function Footer({ onOpenLegal }) {
         <div className="footer-brand-column">
           <Logo />
           <p className="footer-availability"><Icon name="clock" />{format(t.footer.open, { availability: business.availability })}</p>
-          {business.showUdyam && <p className="udyam-line">{business.udyamLabel}</p>}
+          {business.showUdyam && <p className="udyam-line">{t.footer.udyam}: {business.udyamNumber}</p>}
         </div>
         <div className="footer-details">
           <h2>{t.footer.legalLabel}</h2>
           <div className="footer-detail-row"><Icon name="pin" /><div><span>{t.footer.address}</span><address>{business.address.full}</address></div></div>
           <div className="footer-detail-row"><Icon name="message" /><div><span>{t.footer.call} / {t.footer.whatsapp}</span><p><CallLink>{business.phoneDisplay}</CallLink></p></div></div>
-          <div className="footer-detail-row"><Icon name="arrow" /><div><span>{t.footer.email}</span><p><a href={`mailto:${business.email}`}>{business.email}</a></p></div></div>
+          {business.showEmail && <div className="footer-detail-row"><Icon name="arrow" /><div><span>{t.footer.email}</span><p><a href={`mailto:${business.email}`}>{business.email}</a></p></div></div>}
         </div>
         <div className="footer-legal-links">
           <h2>{t.footer.legalLabel}</h2>
@@ -394,7 +387,7 @@ function StickyMobileBar() {
   return (
     <div className="sticky-mobile-bar" aria-label={t.actionBarLabel}>
       <CallLink className="button button--call" ariaLabel={format(t.callPhone, { phone: business.phoneDisplay })}><Icon name="arrow" />{t.callShort}</CallLink>
-      <WhatsappLink className="button button--whatsapp"><Icon name="message" />{t.whatsappShort}</WhatsappLink>
+      <WhatsAppAction className="button button--whatsapp"><Icon name="message" />{t.whatsappShort}</WhatsAppAction>
     </div>
   );
 }
@@ -405,6 +398,7 @@ function App() {
   const chatButtonRef = useRef(null);
   const [chatOpen, setChatOpen] = useState(false);
   const [legalOpen, setLegalOpen] = useState(null);
+  const [whatsAppRequest, setWhatsAppRequest] = useState(null);
 
   const closeChat = useCallback(() => {
     setChatOpen(false);
@@ -413,6 +407,11 @@ function App() {
 
   const openLegal = useCallback((which) => setLegalOpen(which), []);
   const closeLegal = useCallback(() => setLegalOpen(null), []);
+  const openWhatsAppRequest = useCallback(({ problem = null } = {}) => {
+    setChatOpen(false);
+    setWhatsAppRequest({ problem });
+  }, []);
+  const closeWhatsAppRequest = useCallback(() => setWhatsAppRequest(null), []);
 
   useEffect(() => {
     initializeTracking();
@@ -437,7 +436,8 @@ function App() {
   }, [reducedMotion]);
 
   return (
-    <>
+    <WhatsAppComposerContext.Provider value={openWhatsAppRequest}>
+      <>
       <a className="skip-link" href="#main-content">{t.skip}</a>
       <Header />
       <main id="main-content">
@@ -449,7 +449,7 @@ function App() {
         <Steps />
         <ServiceAreas />
         <WhyChooseUs />
-        <Testimonials />
+        <RequestGuide />
         <Faq />
         <FinalCta />
       </main>
@@ -468,7 +468,9 @@ function App() {
       </button>
       {chatOpen && <Suspense fallback={null}><Chatbot onClose={closeChat} /></Suspense>}
       {legalOpen && <LegalModal kind={legalOpen} onClose={closeLegal} />}
-    </>
+      {whatsAppRequest && <WhatsAppRequest initialProblem={whatsAppRequest.problem} onClose={closeWhatsAppRequest} />}
+      </>
+    </WhatsAppComposerContext.Provider>
   );
 }
 

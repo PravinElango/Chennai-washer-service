@@ -3,10 +3,10 @@ import { business } from '../../config/business.js';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
 import { useReducedMotion } from '../../hooks/useReducedMotion.js';
 import { useFocusTrap } from '../../hooks/useFocusTrap.js';
-import { buildWhatsAppLink } from '../../utils/links.js';
 import { trackConversion } from '../../utils/analytics.js';
 import LanguageToggle from '../LanguageToggle.jsx';
 import Icon from '../Icon.jsx';
+import WhatsAppAction from '../WhatsAppAction.jsx';
 
 export default function Chatbot({ onClose }) {
   const { t, format } = useLanguage();
@@ -37,10 +37,6 @@ export default function Chatbot({ onClose }) {
       setTyping(false);
     }, 400);
   };
-
-  const whatsappHref = buildWhatsAppLink(format(t.whatsappMessage, {
-    brand: '__', problem: '__', area: '__', city: business.address.city,
-  }));
 
   return (
     <section className="chat-panel" id="faq-chat-panel" role="dialog" aria-modal="true" aria-labelledby="chat-title" ref={panelRef} tabIndex="-1">
@@ -79,9 +75,9 @@ export default function Chatbot({ onClose }) {
             <a href={business.phoneHref} className="button button--call" aria-label={format(t.accessibility.callBusiness, { name: business.name })} onClick={() => trackConversion('call')}>
               <Icon name="arrow" />{t.callShort}
             </a>
-            <a href={whatsappHref} className="button button--whatsapp" target="_blank" rel="noopener noreferrer" aria-label={format(t.accessibility.whatsappBusiness, { name: business.name })} onClick={() => trackConversion('whatsapp')}>
+            <WhatsAppAction className="button button--whatsapp" ariaLabel={format(t.accessibility.whatsappBusiness, { name: business.name })}>
               <Icon name="message" />{t.whatsappShort}
-            </a>
+            </WhatsAppAction>
           </div>
         )}
       </div>
