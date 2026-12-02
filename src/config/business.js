@@ -1,0 +1,42 @@
+export const business = {
+  name: 'Chennai Service Centre',
+  tagline: 'Independent washing machine repair, Chennai',
+  domain: 'chennaiwashercre.in',
+  siteUrl: 'https://chennaiwashercre.in',
+  phoneDisplay: '98400 16642',
+  phoneHref: 'tel:+919840016642',
+  whatsappBase: 'https://wa.me/919840016642',
+  availability: '24×7',
+  serviceArea: 'All over Chennai',
+  serviceAreaTamil: 'சென்னை முழுவதும்',
+  cityTamil: 'சென்னை',
+  cityLocativeTamil: 'சென்னையில்',
+  brandCoverage: {
+    en: 'All major brands',
+    ta: 'முக்கிய பிராண்டுகள்',
+  },
+  machineTypes: {
+    en: ['Top-load', 'Front-load', 'Semi-automatic', 'Fully automatic'],
+    ta: ['டாப்-லோட்', 'ஃப்ரண்ட்-லோட்', 'செமி-ஆட்டோமேட்டிக்', 'முழு ஆட்டோமேட்டிக்'],
+    enDisplay: 'top-load, front-load, semi-automatic and fully automatic',
+    taDisplay: 'டாப்-லோட், ஃப்ரண்ட்-லோட், செமி-ஆட்டோமேட்டிக் மற்றும் முழு ஆட்டோமேட்டிக்',
+  },
+  address: {
+    street: 'No. 10, Perumal Koil Street, SV Koil Street',
+    locality: 'Ambattur',
+    city: 'Chennai',
+    region: 'Tamil Nadu',
+    postalCode: '600053',
+    country: 'IN',
+    full: 'No. 10, Perumal Koil Street, SV Koil Street, Ambattur, Chennai, Tamil Nadu 600053',
+  },
+  // TODO: client to confirm
+  email: 'contact@chennaiwashercre.in',
+  showUdyam: false,
+  udyamNumber: 'UDYAM-TN-24-0022232',
+  udyamLabel: 'Udyam-registered micro enterprise',
+  seo: {
+    title: 'Washing Machine Repair in {city} | {availabilitySeo} Home Service | {name}',
+    description: 'Washing machine repair and installation at your home, {serviceArea}, {availability}. {machineTypesMeta}. Call or WhatsApp {phone}.',
+  },
+};

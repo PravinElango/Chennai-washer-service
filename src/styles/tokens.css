@@ -1,0 +1,26 @@
+:root {
+  color-scheme: light;
+  --ink: #0B2A30;
+  --teal-900: #083A42;
+  --teal-700: #0F5C63;
+  --teal-500: #1A8A8F;
+  --aqua-50: #EAF6F5;
+  --aqua-100: #D5EEEC;
+  --paper: #FBFAF7;
+  --cta: #C93F12;
+  --cta-hover: #B13510;
+  --wa: #168F4A;
+  --wa-hover: #117A3E;
+  --wa-action: #117A3E;
+  --wa-action-hover: #0D6935;
+  --line: #D9E4E3;
+  --muted: #4A6368;
+  --white: #FFFFFF;
+  --shadow-soft: 0 16px 44px rgba(8, 58, 66, .09);
+  --shadow-card: 0 6px 24px rgba(8, 58, 66, .07);
+  --radius-card: 16px;
+  --wrap: 1160px;
+  --focus: #C93F12;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
