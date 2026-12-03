@@ -13,7 +13,7 @@ export const business = {
   cityLocativeTamil: 'சென்னையில்',
   brandCoverage: {
     en: 'All brands we service',
-    ta: 'நாங்கள் சேவை வழங்கும் அனைத்து பிராண்டுகளும்',
+    ta: 'அனைத்து பிராண்டுகளும்',
   },
   machineTypes: {
     en: ['Top-load', 'Front-load', 'Semi-automatic', 'Fully automatic'],
@@ -33,8 +33,8 @@ export const business = {
   // TODO: client to confirm
   email: '',
   showEmail: false,
-  showUdyam: false,
-  udyamNumber: '',
+  showUdyam: true,
+  udyamNumber: 'UDYAM-TN-24-0022232',
   seo: {
     title: 'Washing Machine Repair in {city} | {availabilitySeo} Home Service | {name}',
     description: 'Washing machine repair and installation at your home, {serviceArea}, {availability}. {machineTypesMeta}. Call or WhatsApp {phone}.',

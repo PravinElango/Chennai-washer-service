@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { business } from './config/business.js';
 import { brands } from './config/brands.js';
 import { useLanguage } from './i18n/LanguageContext.jsx';
@@ -45,49 +45,156 @@ function CallLink({ children, className = 'text-link', ariaLabel }) {
 function WashingMachineArt() {
   const { t } = useLanguage();
   return (
-    <svg className="hero-art" viewBox="0 0 520 420" role="img" aria-label={t.hero.illustration} xmlns="http://www.w3.org/2000/svg">
-      <ellipse cx="267" cy="362" rx="184" ry="22" fill="#BFE2DF" />
-      <path d="M73 138c18-60 74-99 135-104 55-5 77 23 126 29 53 6 98-11 120 25 25 40-5 78-1 129 4 51 36 82 10 123-25 41-86 13-132 28-50 17-66 53-124 42-54-10-64-49-110-66-48-18-106-6-112-51-7-46 62-79 88-135Z" fill="#D5EEEC" />
-      <path d="M150 83h168a23 23 0 0 1 23 23v226a23 23 0 0 1-23 23H150a23 23 0 0 1-23-23V106a23 23 0 0 1 23-23Z" fill="#FBFAF7" stroke="#0F5C63" strokeWidth="5" />
-      <path d="M127 122h214" stroke="#0F5C63" strokeWidth="5" />
-      <circle cx="161" cy="103" r="7" fill="#C93F12" />
-      <circle cx="184" cy="103" r="7" fill="#1A8A8F" />
-      <rect x="214" y="96" width="77" height="14" rx="7" fill="#EAF6F5" />
-      <circle cx="234" cy="232" r="78" fill="#EAF6F5" stroke="#0F5C63" strokeWidth="7" />
-      <circle cx="234" cy="232" r="59" fill="#C2E5E2" stroke="#1A8A8F" strokeWidth="4" />
-      <path d="M198 251c6-31 43-55 71-39 20 11 21 35 5 51-19 19-53 17-76-12Z" fill="#FBFAF7" opacity=".86" />
-      <path d="M181 319h107" stroke="#D9E4E3" strokeWidth="4" strokeLinecap="round" />
-      <path d="M373 119c4-19 17-30 34-31-10 11-12 23-8 32 4 10 15 15 29 13-12 14-31 18-45 10-12-7-16-15-10-24Z" fill="#1A8A8F" />
-      <path d="m378 167 8-23 18 6-8 23-21 20-13-13 16-13Z" fill="#C93F12" stroke="#B13510" strokeWidth="3" strokeLinejoin="round" />
-      <circle cx="400" cy="150" r="5" fill="#FBFAF7" />
-      <path d="M100 179c7-13 12-23 12-30a12 12 0 1 0-24 0c0 7 5 17 12 30Z" fill="#1A8A8F" opacity=".75" />
-      <path d="M382 296c5-9 8-16 8-21a9 9 0 1 0-18 0c0 5 3 12 8 21Z" fill="#C93F12" opacity=".78" />
-      <path d="M88 280c11 0 17-6 17-17 0 11 6 17 17 17-11 0-17 6-17 17 0-11-6-17-17-17Z" fill="#0F5C63" opacity=".5" />
-      <path d="M420 229c8 0 12-4 12-12 0 8 4 12 12 12-8 0-12 4-12 12 0-8-4-12-12-12Z" fill="#0F5C63" opacity=".5" />
+    <svg className="hero-art" viewBox="0 0 540 440" role="img" aria-label={t.hero.illustration} xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="heroBackdrop" cx="50%" cy="46%" r="50%">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity=".85" />
+          <stop offset="65%" stopColor="#CBEAE7" stopOpacity=".65" />
+          <stop offset="100%" stopColor="#CBEAE7" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="washerBody" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="60%" stopColor="#F5F9F8" />
+          <stop offset="100%" stopColor="#DFECEA" />
+        </linearGradient>
+        <linearGradient id="washerPanel" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="100%" stopColor="#EAF3F2" />
+        </linearGradient>
+        <linearGradient id="chromeRim" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#E4F0EE" />
+          <stop offset="45%" stopColor="#93B7B5" />
+          <stop offset="100%" stopColor="#0F5C63" />
+        </linearGradient>
+        <radialGradient id="drumDepth" cx="42%" cy="38%" r="60%">
+          <stop offset="0%" stopColor="#D9F1EF" />
+          <stop offset="55%" stopColor="#94CECA" />
+          <stop offset="100%" stopColor="#146970" />
+        </radialGradient>
+        <linearGradient id="waterSwirl" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#45B5B8" stopOpacity=".72" />
+          <stop offset="100%" stopColor="#0F5C63" stopOpacity=".9" />
+        </linearGradient>
+        <linearGradient id="badgeCard" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="100%" stopColor="#F0F8F7" />
+        </linearGradient>
+        <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+          <feDropShadow dx="0" dy="14" stdDeviation="14" floodColor="#083A42" floodOpacity=".14" />
+        </filter>
+        <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="150%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#083A42" floodOpacity=".13" />
+        </filter>
+      </defs>
+
+      {/* Ambient backdrop & ground shadow */}
+      <circle cx="270" cy="215" r="196" fill="url(#heroBackdrop)" />
+      <ellipse cx="255" cy="390" rx="158" ry="18" fill="#B5DCD8" opacity=".75" />
+
+      {/* Machine feet */}
+      <rect x="150" y="372" width="26" height="14" rx="5" fill="#0B3E44" />
+      <rect x="334" y="372" width="26" height="14" rx="5" fill="#0B3E44" />
+
+      {/* Main washing machine chassis */}
+      <g filter="url(#softShadow)">
+        <rect x="128" y="54" width="254" height="324" rx="28" fill="url(#washerBody)" stroke="#0F5C63" strokeWidth="4.5" />
+        {/* Side depth highlight */}
+        <path d="M358 58c12 3 20 13 20 26v264c0 13-8 23-20 26" fill="none" stroke="#FFFFFF" strokeWidth="2.5" opacity=".7" />
+        {/* Top control panel */}
+        <path d="M130 82c0-14 11-26 26-26h198c15 0 26 12 26 26v34H130V82Z" fill="url(#washerPanel)" />
+        <line x1="128" y1="116" x2="382" y2="116" stroke="#0F5C63" strokeWidth="3.5" />
+      </g>
+
+      {/* Detergent drawer */}
+      <rect x="148" y="72" width="66" height="30" rx="8" fill="#E3F0EE" stroke="#9FC3C0" strokeWidth="1.5" />
+      <line x1="164" y1="87" x2="198" y2="87" stroke="#0F5C63" strokeWidth="2.5" strokeLinecap="round" opacity=".55" />
+
+      {/* Center program dial */}
+      <circle cx="255" cy="87" r="16" fill="#FFFFFF" stroke="#0F5C63" strokeWidth="3" />
+      <circle cx="255" cy="87" r="10" fill="#EAF6F5" />
+      <line x1="255" y1="87" x2="262" y2="79" stroke="#C93F12" strokeWidth="2.8" strokeLinecap="round" />
+
+      {/* Digital LED display */}
+      <rect x="288" y="73" width="72" height="28" rx="8" fill="#083A42" />
+      <circle cx="303" cy="87" r="4" fill="#24A95D" />
+      <rect x="315" y="82" width="32" height="4" rx="2" fill="#8EE3DF" />
+      <rect x="315" y="89" width="22" height="3.5" rx="1.75" fill="#4DBEC1" opacity=".8" />
+
+      {/* Front-load door assembly */}
+      <circle cx="255" cy="242" r="95" fill="#E1F1EF" stroke="#0F5C63" strokeWidth="4" />
+      <circle cx="255" cy="242" r="88" fill="none" stroke="url(#chromeRim)" strokeWidth="10" />
+      <circle cx="255" cy="242" r="76" fill="url(#drumDepth)" stroke="#0F5C63" strokeWidth="3" />
+
+      {/* Inner drum ring & perforations */}
+      <circle className="drum-ring" cx="255" cy="242" r="56" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeDasharray="6 8" opacity=".45" />
+      <circle cx="255" cy="242" r="24" fill="#0F5C63" opacity=".18" />
+
+      {/* Swirling water wave inside drum */}
+      <path className="hero-water-sway" d="M181 248c20-16 44 10 74-2 29-12 52 10 74-3-4 40-36 70-74 70s-70-28-74-65Z" fill="url(#waterSwirl)" />
+      {/* Foam / bubbles */}
+      <circle cx="216" cy="262" r="7" fill="#FFFFFF" opacity=".85" />
+      <circle cx="232" cy="272" r="4.5" fill="#FFFFFF" opacity=".75" />
+      <circle cx="286" cy="260" r="6" fill="#FFFFFF" opacity=".8" />
+      <circle cx="272" cy="274" r="3.5" fill="#FFFFFF" opacity=".7" />
+
+      {/* Glass specular reflection */}
+      <path d="M196 218c10-28 38-46 68-42" fill="none" stroke="#FFFFFF" strokeWidth="6" strokeLinecap="round" opacity=".72" />
+      <circle cx="190" cy="231" r="3.5" fill="#FFFFFF" opacity=".72" />
+
+      {/* Door handle */}
+      <rect x="336" y="224" width="12" height="36" rx="6" fill="#0F5C63" />
+      <rect x="339" y="230" width="4" height="24" rx="2" fill="#8EE3DF" opacity=".7" />
+
+      {/* Bottom service panel seam */}
+      <rect x="148" y="346" width="44" height="14" rx="4" fill="#E3F0EE" stroke="#B6D2CF" strokeWidth="1.5" />
+
+      {/* Floating repair wrench card (top right) */}
+      <g transform="translate(362 96)">
+        <g className="hero-badge-float hero-badge-float--wrench" filter="url(#cardShadow)">
+          <rect x="0" y="0" width="76" height="76" rx="20" fill="url(#badgeCard)" stroke="#CBE0DD" strokeWidth="2" />
+          <path d="M47 21a11 11 0 0 0-14 14L20 48a4.5 4.5 0 0 0 6.4 6.4l13-13A11 11 0 0 0 53 27l-6 6-4.5-4.5 6-6Z" fill="#C93F12" stroke="#9B2D0B" strokeWidth="2" strokeLinejoin="round" />
+          <circle cx="24" cy="51" r="2.5" fill="#FFFFFF" />
+        </g>
+      </g>
+
+      {/* Floating verified check badge (bottom left) */}
+      <g transform="translate(78 242)">
+        <g className="hero-badge-float hero-badge-float--check" filter="url(#cardShadow)">
+          <rect x="0" y="0" width="66" height="66" rx="18" fill="url(#badgeCard)" stroke="#CBE0DD" strokeWidth="2" />
+          <circle cx="33" cy="33" r="18" fill="#168F4A" />
+          <path d="m25 33 5.5 5.5L41 27.5" fill="none" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      </g>
+
+      {/* Subtle sparkle accents */}
+      <path d="M432 232c6 0 10-4 10-10 0 6 4 10 10 10-6 0-10 4-10 10 0-6-4-10-10-10Z" fill="#0F5C63" opacity=".45" />
+      <path d="M98 142c5 0 8-3 8-8 0 5 3 8 8 8-5 0-8 3-8 8 0-5-3-8-8-8Z" fill="#1A8A8F" opacity=".55" />
     </svg>
   );
 }
 
-function Header() {
+function Header({ activeSection, scrollProgress }) {
   const { t, format } = useLanguage();
   return (
     <header className="site-header" id="top">
       <div className="header-inner wrap">
         <Logo />
         <nav className="desktop-nav" aria-label={t.accessibility.primaryNavigation}>
-          <a href="#services">{t.nav.services}</a>
-          <a href="#brands">{t.nav.brands}</a>
-          <a href="#areas">{t.nav.areas}</a>
-          <a href="#faq">{t.nav.faq}</a>
+          <a href="#services" className={activeSection === 'services' ? 'is-active' : undefined}>{t.nav.services}</a>
+          <a href="#brands" className={activeSection === 'brands' ? 'is-active' : undefined}>{t.nav.brands}</a>
+          <a href="#areas" className={activeSection === 'areas' ? 'is-active' : undefined}>{t.nav.areas}</a>
+          <a href="#faq" className={activeSection === 'faq' ? 'is-active' : undefined}>{t.nav.faq}</a>
         </nav>
         <div className="header-actions">
           <LanguageToggle />
           <CallLink className="button button--small button--call">
+            <Icon name="phone" />
             <span className="header-call-full">{format(t.callPhone, { phone: business.phoneDisplay })}</span>
             <span className="header-call-short">{t.callShort}</span>
           </CallLink>
         </div>
       </div>
+      <div className="scroll-progress" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
     </header>
   );
 }
@@ -100,13 +207,14 @@ function Hero() {
         <div className="hero-copy" data-reveal>
           <p className="eyebrow"><span className="eyebrow-mark" />{format(t.hero.eyebrow)}</p>
           <h1 id="hero-heading">{t.hero.title}</h1>
-          <p className="hero-lede">{format(t.hero.body, { availability: business.availability, serviceArea: business.serviceArea })}</p>
+          <p className="hero-lede">{format(t.hero.body)}</p>
           <div className="hero-actions">
-            <CallLink className="button button--call"><Icon name="arrow" />{format(t.hero.call, { phone: business.phoneDisplay })}</CallLink>
+            <CallLink className="button button--call"><Icon name="phone" />{format(t.hero.call, { phone: business.phoneDisplay })}</CallLink>
             <WhatsAppAction className="button button--whatsapp"><Icon name="message" />{t.hero.whatsapp}</WhatsAppAction>
           </div>
           <div className="hero-bottomline">
-            <span className="availability-badge"><Icon name="clock" />{format(t.hero.open, { availability: business.availability, serviceArea: business.serviceArea })}</span>
+            <span className="availability-badge"><Icon name="clock" />{format(t.hero.open)}</span>
+            {business.showUdyam && <span className="availability-badge msme-badge"><Icon name="shield" />{t.hero.msme}</span>}
             <span className="independence-note"><Icon name="check" />{t.hero.independent}</span>
           </div>
         </div>
@@ -119,13 +227,13 @@ function Hero() {
 function TrustStrip() {
   const { t, format } = useLanguage();
   const trustItems = business.showUdyam
-    ? [...t.trust.slice(0, 3), `${t.footer.udyam}: ${business.udyamNumber}`]
+    ? [...t.trust.slice(0, 3), t.hero.msme]
     : t.trust;
   return (
     <div className="trust-strip" aria-label={format(t.hero.eyebrow)}>
       <div className="trust-inner wrap">
         {trustItems.map((item, index) => (
-          <div className="trust-item" key={item}><span className="trust-icon"><Icon name={trustIcons[index]} /></span><span>{format(item)}</span></div>
+          <div className="trust-item" key={index}><span className="trust-icon"><Icon name={trustIcons[index]} /></span><span>{format(item)}</span></div>
         ))}
       </div>
     </div>
@@ -144,7 +252,7 @@ function Services() {
         </div>
         <div className="service-grid">
           {t.services.items.map((item, index) => (
-            <article className="service-card" key={item.title} data-reveal>
+            <article className="service-card" key={index} data-reveal>
               <span className="service-icon"><Icon name={serviceIcons[index]} /></span>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
@@ -167,10 +275,10 @@ function Symptoms() {
           <p>{t.symptoms.intro}</p>
         </div>
         <div className="symptom-grid" data-reveal>
-          {t.symptoms.items.map((symptom) => (
+          {t.symptoms.items.map((symptom, index) => (
             <WhatsAppAction
               className="symptom-chip"
-              key={symptom}
+              key={index}
               problem={symptom}
               ariaLabel={format(t.symptoms.iconLabel, { symptom })}
             >
@@ -196,14 +304,17 @@ function BrandMarquee() {
         </div>
       </div>
       <div className="brand-marquee wrap" tabIndex="0" role="group" aria-label={t.brands.listLabel}>
-        {rows.map((row, rowIndex) => (
-          <div className={`marquee-row${rowIndex ? ' marquee-row--reverse' : ''}`} key={rowIndex} aria-hidden="true">
-            <div className="marquee-track">
-              {row.map((brand) => <span className="brand-chip" key={brand}>{brand}</span>)}
-              {row.map((brand) => <span className="brand-chip" key={`${brand}-copy`}>{brand}</span>)}
+        {rows.map((row, rowIndex) => {
+          const half = [...row, ...row, ...row, ...row];
+          return (
+            <div className={`marquee-row${rowIndex ? ' marquee-row--reverse' : ''}`} key={rowIndex} aria-hidden="true">
+              <div className="marquee-track">
+                {half.map((brand, i) => <span className="brand-chip" key={`a-${i}`}>{brand}</span>)}
+                {half.map((brand, i) => <span className="brand-chip" key={`b-${i}`}>{brand}</span>)}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
       <div className="wrap">
         <p className="disclaimer-line" data-reveal>{format(t.brands.disclaimer)}</p>
@@ -220,10 +331,11 @@ function Steps() {
         <div className="section-heading section-heading--left" data-reveal>
           <p className="eyebrow">{t.steps.eyebrow}</p>
           <h2 id="steps-heading">{t.steps.title}</h2>
+          <span className="steps-arrow" aria-hidden="true"><Icon name="arrow" /></span>
         </div>
-        <ol className="timeline">
+        <ol className="timeline" data-reveal>
           {t.steps.items.map((step, index) => (
-            <li className="timeline-item" key={step.title} data-reveal>
+            <li className="timeline-item" key={index} data-reveal>
               <span className="timeline-number">0{index + 1}</span>
               <div><h3>{format(step.title)}</h3><p>{format(step.body)}</p></div>
             </li>
@@ -236,6 +348,7 @@ function Steps() {
 
 function ServiceAreas() {
   const { t, format } = useLanguage();
+  const openWhatsAppRequest = useContext(WhatsAppComposerContext);
   return (
     <section className="section section-cream" id="areas" aria-labelledby="areas-heading">
       <div className="wrap area-layout">
@@ -243,15 +356,32 @@ function ServiceAreas() {
           <span className="area-pin"><Icon name="pin" /></span>
           <p className="eyebrow">{t.areas.eyebrow}</p>
           <h2 id="areas-heading">{format(t.areas.title)}</h2>
-          <p>{format(t.areas.intro, { serviceArea: business.serviceArea })}</p>
-          <CallLink className="text-link">{t.callShort}<Icon name="arrow" /></CallLink>
+          <p>{format(t.areas.intro)}</p>
+          <CallLink className="text-link"><Icon name="phone" />{t.callShort}<Icon name="arrow" /></CallLink>
         </div>
         <div className="area-coverage-card" data-reveal>
-          <span className="area-pin"><Icon name="pin" /></span>
-          <p className="eyebrow">{t.areas.coverageLabel}</p>
-          <h3>{business.serviceArea}</h3>
-          <p className="area-note"><Icon name="check" />{t.areas.note}</p>
-          <WhatsAppAction className="button button--whatsapp">{t.areas.messageAction}<Icon name="message" /></WhatsAppAction>
+          <div className="area-coverage-content">
+            <div>
+              <span className="area-pin"><Icon name="pin" /></span>
+              <p className="eyebrow">{t.areas.coverageLabel}</p>
+              <h3>{format('{serviceArea}')}</h3>
+              <p className="area-note"><Icon name="check" />{t.areas.note}</p>
+            </div>
+            <WhatsAppAction className="button button--whatsapp">{t.areas.messageAction}<Icon name="message" /></WhatsAppAction>
+          </div>
+          <ul className="area-localities" aria-label={t.areas.coverageLabel}>
+            {t.areas.localities.map((locality, index) => (
+              <li key={index}>
+                <button
+                  type="button"
+                  className="area-locality-pill"
+                  onClick={() => openWhatsAppRequest({ area: locality })}
+                >
+                  {locality}
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
@@ -269,7 +399,7 @@ function WhyChooseUs() {
         </div>
         <div className="why-grid">
           {t.why.items.map((item, index) => (
-            <article className="why-item" key={item.title} data-reveal>
+            <article className="why-item" key={index} data-reveal>
               <span className="why-icon"><Icon name={whyIcons[index]} /></span>
               <div><h3>{format(item.title)}</h3><p>{format(item.body)}</p></div>
             </article>
@@ -294,7 +424,7 @@ function RequestGuide() {
           </div>
           <ul className="request-guide-list">
             {t.requestGuide.items.map((item, index) => (
-              <li key={item.title}>
+              <li key={index}>
                 <span>{`0${index + 1}`}</span>
                 <div><strong>{item.title}</strong><p>{item.body}</p></div>
               </li>
@@ -314,12 +444,20 @@ function Faq() {
         <div className="section-heading section-heading--left" data-reveal>
           <p className="eyebrow">{t.faq.eyebrow}</p>
           <h2 id="faq-heading">{t.faq.title}</h2>
+          <p>{t.faq.intro}</p>
+          <div className="faq-aside-card">
+            <p className="faq-aside-meta"><Icon name="clock" />{format(t.hero.open)}</p>
+            <div className="faq-aside-actions">
+              <CallLink className="button button--small button--call"><Icon name="phone" />{format(t.callPhone, { phone: business.phoneDisplay })}</CallLink>
+              <WhatsAppAction className="button button--small button--whatsapp"><Icon name="message" />{t.whatsappShort}</WhatsAppAction>
+            </div>
+          </div>
         </div>
         <div className="faq-list" data-reveal>
-          {t.faq.items.map((item) => {
+          {t.faq.items.map((item, index) => {
             const answer = format(item.a, { phone: business.phoneDisplay });
             return (
-              <details className="faq-item" key={item.q}>
+              <details className="faq-item" key={index}>
             <summary aria-label={format(t.faq.openQuestion, { question: format(item.q) })}>
                   <span>{format(item.q)}</span><span className="faq-plus" aria-hidden="true" />
                 </summary>
@@ -341,10 +479,10 @@ function FinalCta() {
         <div className="final-cta-copy">
           <p className="eyebrow eyebrow--light">{t.finalCta.eyebrow}</p>
           <h2 id="final-cta-heading">{t.finalCta.title}</h2>
-          <p>{format(t.finalCta.sub, { availability: business.availability, serviceArea: business.serviceArea })}</p>
+          <p>{format(t.finalCta.sub)}{business.showUdyam ? ` · ${t.hero.msme}` : ''}</p>
         </div>
         <div className="final-cta-actions">
-          <CallLink className="button button--call button--large"><Icon name="arrow" />{format(t.finalCta.call, { phone: business.phoneDisplay })}</CallLink>
+          <CallLink className="button button--call button--large"><Icon name="phone" />{format(t.finalCta.call, { phone: business.phoneDisplay })}</CallLink>
           <WhatsAppAction className="button button--whatsapp button--large"><Icon name="message" />{t.finalCta.whatsapp}</WhatsAppAction>
         </div>
       </div>
@@ -360,10 +498,11 @@ function Footer({ onOpenLegal }) {
         <div className="footer-brand-column">
           <Logo />
           <p className="footer-availability"><Icon name="clock" />{format(t.footer.open, { availability: business.availability })}</p>
-          {business.showUdyam && <p className="udyam-line">{t.footer.udyam}: {business.udyamNumber}</p>}
+          {business.showUdyam && <p className="udyam-line"><Icon name="shield" />{t.hero.msme}</p>}
+          <p className="footer-note">{t.footer.taglineNote}</p>
         </div>
         <div className="footer-details">
-          <h2>{t.footer.legalLabel}</h2>
+          <h2>{t.footer.contactLabel}</h2>
           <div className="footer-detail-row"><Icon name="pin" /><div><span>{t.footer.address}</span><address>{business.address.full}</address></div></div>
           <div className="footer-detail-row"><Icon name="message" /><div><span>{t.footer.call} / {t.footer.whatsapp}</span><p><CallLink>{business.phoneDisplay}</CallLink></p></div></div>
           {business.showEmail && <div className="footer-detail-row"><Icon name="arrow" /><div><span>{t.footer.email}</span><p><a href={`mailto:${business.email}`}>{business.email}</a></p></div></div>}
@@ -386,19 +525,60 @@ function StickyMobileBar() {
   const { t, format } = useLanguage();
   return (
     <div className="sticky-mobile-bar" aria-label={t.actionBarLabel}>
-      <CallLink className="button button--call" ariaLabel={format(t.callPhone, { phone: business.phoneDisplay })}><Icon name="arrow" />{t.callShort}</CallLink>
+      <CallLink className="button button--call" ariaLabel={format(t.callPhone, { phone: business.phoneDisplay })}><Icon name="phone" />{t.callShort}</CallLink>
       <WhatsAppAction className="button button--whatsapp"><Icon name="message" />{t.whatsappShort}</WhatsAppAction>
     </div>
   );
 }
 
 function App() {
-  const { t, format } = useLanguage();
+  const { language, t, format } = useLanguage();
   const reducedMotion = useReducedMotion();
   const chatButtonRef = useRef(null);
+  const didDragLauncherRef = useRef(false);
   const [chatOpen, setChatOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState('');
+  const [launcherPos, setLauncherPos] = useState(null);
   const [legalOpen, setLegalOpen] = useState(null);
   const [whatsAppRequest, setWhatsAppRequest] = useState(null);
+
+  const handleLauncherPointerDown = useCallback((event) => {
+    if (event.button !== 0 && event.pointerType === 'mouse') return;
+    const button = chatButtonRef.current;
+    if (!button) return;
+    const rect = button.getBoundingClientRect();
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const originX = rect.left;
+    const originY = rect.top;
+    didDragLauncherRef.current = false;
+    let latestPos = null;
+
+    const onMove = (moveEvent) => {
+      const dx = moveEvent.clientX - startX;
+      const dy = moveEvent.clientY - startY;
+      if (!didDragLauncherRef.current && Math.hypot(dx, dy) < 5) return;
+      didDragLauncherRef.current = true;
+      const maxX = Math.max(12, window.innerWidth - rect.width - 12);
+      const maxY = Math.max(12, window.innerHeight - rect.height - 12);
+      latestPos = {
+        x: Math.min(Math.max(12, originX + dx), maxX),
+        y: Math.min(Math.max(12, originY + dy), maxY),
+      };
+      setLauncherPos(latestPos);
+    };
+
+    const onUp = () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+    };
+
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+  }, []);
 
   const closeChat = useCallback(() => {
     setChatOpen(false);
@@ -407,9 +587,9 @@ function App() {
 
   const openLegal = useCallback((which) => setLegalOpen(which), []);
   const closeLegal = useCallback(() => setLegalOpen(null), []);
-  const openWhatsAppRequest = useCallback(({ problem = null } = {}) => {
+  const openWhatsAppRequest = useCallback(({ problem = null, area = null } = {}) => {
     setChatOpen(false);
-    setWhatsAppRequest({ problem });
+    setWhatsAppRequest({ problem, area });
   }, []);
   const closeWhatsAppRequest = useCallback(() => setWhatsAppRequest(null), []);
 
@@ -418,7 +598,40 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const elements = document.querySelectorAll('[data-reveal]');
+    const updateProgress = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll <= 0) {
+        setScrollProgress(0);
+        return;
+      }
+      setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)));
+    };
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return undefined;
+    const sectionIds = ['services', 'brands', 'areas', 'faq'];
+    const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+    if (!sections.length) return undefined;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActiveSection(entry.target.id);
+      });
+    }, { rootMargin: '-35% 0px -50% 0px' });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const elements = document.querySelectorAll('[data-reveal]:not(.is-visible)');
+    if (!elements.length) return undefined;
     if (reducedMotion || !('IntersectionObserver' in window)) {
       elements.forEach((element) => element.classList.add('is-visible'));
       return undefined;
@@ -433,13 +646,16 @@ function App() {
     }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
-  }, [reducedMotion]);
+  }, [reducedMotion, language]);
 
   return (
     <WhatsAppComposerContext.Provider value={openWhatsAppRequest}>
       <>
       <a className="skip-link" href="#main-content">{t.skip}</a>
-      <Header />
+      <div className="hero-bubbles" aria-hidden="true">
+        {Array.from({ length: 10 }, (_, i) => <span className="hero-bubble" key={i} />)}
+      </div>
+      <Header activeSection={activeSection} scrollProgress={scrollProgress} />
       <main id="main-content">
         <Hero />
         <TrustStrip />
@@ -459,16 +675,25 @@ function App() {
         ref={chatButtonRef}
         className={`chat-launcher${chatOpen ? ' chat-launcher--open' : ''}`}
         type="button"
+        style={launcherPos ? { left: `${launcherPos.x}px`, top: `${launcherPos.y}px`, right: 'auto', bottom: 'auto' } : undefined}
         aria-label={chatOpen ? t.chatbot.close : t.chatbot.open}
         aria-expanded={chatOpen}
         aria-controls="faq-chat-panel"
-        onClick={() => (chatOpen ? closeChat() : setChatOpen(true))}
+        onPointerDown={handleLauncherPointerDown}
+        onClick={() => {
+          if (didDragLauncherRef.current) {
+            didDragLauncherRef.current = false;
+            return;
+          }
+          if (chatOpen) closeChat();
+          else setChatOpen(true);
+        }}
       >
         {chatOpen ? <span aria-hidden="true">×</span> : <Icon name="chat" />}
       </button>
       {chatOpen && <Suspense fallback={null}><Chatbot onClose={closeChat} /></Suspense>}
       {legalOpen && <LegalModal kind={legalOpen} onClose={closeLegal} />}
-      {whatsAppRequest && <WhatsAppRequest initialProblem={whatsAppRequest.problem} onClose={closeWhatsAppRequest} />}
+      {whatsAppRequest && <WhatsAppRequest initialProblem={whatsAppRequest.problem} initialArea={whatsAppRequest.area} onClose={closeWhatsAppRequest} />}
       </>
     </WhatsAppComposerContext.Provider>
   );
