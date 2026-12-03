@@ -12,12 +12,13 @@ export const en = {
   callPhone: 'Call {phone}',
   actionBarLabel: 'Quick contact actions',
   hero: {
-    eyebrow: 'Washing machine care in {city}',
+    eyebrow: 'Best Washing machine care in {city}',
     title: 'Washing machine stopped working? We come to your door, any hour.',
     body: 'Home repair and installation for {machineTypes} machines, {serviceArea}, {availability}. Call or WhatsApp to arrange a visit.',
     call: 'Call {phone}',
     whatsapp: 'Chat on WhatsApp',
     open: 'Open {availability} · {serviceArea}',
+    msme: 'MSME Registered',
     independent: 'Independent service provider, not affiliated with any manufacturer.',
     illustration: 'Illustration of a washing machine and repair tools',
   },
@@ -67,6 +68,7 @@ export const en = {
     coverageLabel: 'Service coverage',
     note: 'No neighbourhood list can cover every street. Tell us your locality when you call or message.',
     messageAction: 'Share my locality',
+    localities: ['Ambattur', 'Anna Nagar', 'Mogappair', 'Porur', 'Avadi', 'Perambur', 'T. Nagar', 'Velachery', 'Adyar', 'Tambaram', 'Guindy', 'OMR'],
   },
   why: {
     eyebrow: 'Clear details, direct contact',
@@ -119,6 +121,7 @@ export const en = {
   faq: {
     eyebrow: 'Useful details before you call',
     title: 'Quick answers',
+    intro: 'Still have a question about your machine or visit timing? Call us directly.',
     items: [
       { q: 'Do you work {availability}?', a: 'Yes. Call or WhatsApp at any hour, every day.' },
       { q: 'Which Chennai areas do you serve?', a: 'We serve {serviceArea}. Tell us your locality when you call or message so we can confirm visit availability.' },
@@ -144,9 +147,11 @@ export const en = {
     email: 'Email',
     open: 'Open {availability}',
     udyam: 'Udyam registration number',
+    taglineNote: 'Doorstep washing machine repair and installation across Chennai—call or WhatsApp anytime to discuss your machine and charges before a visit.',
     privacy: 'Privacy Policy',
     terms: 'Terms of Use',
     rights: 'All rights reserved.',
+    contactLabel: 'Contact details',
     legalLabel: 'Legal information',
   },
   // TODO: client/legal review

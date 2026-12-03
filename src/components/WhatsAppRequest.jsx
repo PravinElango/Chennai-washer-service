@@ -6,14 +6,14 @@ import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { buildWhatsAppLink } from '../utils/links.js';
 import { trackConversion } from '../utils/analytics.js';
 
-export default function WhatsAppRequest({ initialProblem, onClose }) {
+export default function WhatsAppRequest({ initialProblem, initialArea, onClose }) {
   const { t } = useLanguage();
   const dialogRef = useRef(null);
   const [service, setService] = useState('repair');
   const [brand, setBrand] = useState('');
   const [otherBrand, setOtherBrand] = useState('');
   const [problem, setProblem] = useState(initialProblem || '');
-  const [area, setArea] = useState('');
+  const [area, setArea] = useState(initialArea || '');
   useFocusTrap(true, dialogRef, onClose);
 
   const message = useMemo(() => {
