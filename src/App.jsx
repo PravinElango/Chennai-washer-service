@@ -126,11 +126,11 @@ function WashingMachineArt() {
       <circle cx="255" cy="242" r="76" fill="url(#drumDepth)" stroke="#0F5C63" strokeWidth="3" />
 
       {/* Inner drum ring & perforations */}
-      <circle cx="255" cy="242" r="56" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeDasharray="6 8" opacity=".45" />
+      <circle className="drum-ring" cx="255" cy="242" r="56" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeDasharray="6 8" opacity=".45" />
       <circle cx="255" cy="242" r="24" fill="#0F5C63" opacity=".18" />
 
       {/* Swirling water wave inside drum */}
-      <path d="M181 248c20-16 44 10 74-2 29-12 52 10 74-3-4 40-36 70-74 70s-70-28-74-65Z" fill="url(#waterSwirl)" />
+      <path className="hero-water-sway" d="M181 248c20-16 44 10 74-2 29-12 52 10 74-3-4 40-36 70-74 70s-70-28-74-65Z" fill="url(#waterSwirl)" />
       {/* Foam / bubbles */}
       <circle cx="216" cy="262" r="7" fill="#FFFFFF" opacity=".85" />
       <circle cx="232" cy="272" r="4.5" fill="#FFFFFF" opacity=".75" />
@@ -149,17 +149,21 @@ function WashingMachineArt() {
       <rect x="148" y="346" width="44" height="14" rx="4" fill="#E3F0EE" stroke="#B6D2CF" strokeWidth="1.5" />
 
       {/* Floating repair wrench card (top right) */}
-      <g filter="url(#cardShadow)" transform="translate(362 96)">
-        <rect x="0" y="0" width="76" height="76" rx="20" fill="url(#badgeCard)" stroke="#CBE0DD" strokeWidth="2" />
-        <path d="M47 21a11 11 0 0 0-14 14L20 48a4.5 4.5 0 0 0 6.4 6.4l13-13A11 11 0 0 0 53 27l-6 6-4.5-4.5 6-6Z" fill="#C93F12" stroke="#9B2D0B" strokeWidth="2" strokeLinejoin="round" />
-        <circle cx="24" cy="51" r="2.5" fill="#FFFFFF" />
+      <g transform="translate(362 96)">
+        <g className="hero-badge-float hero-badge-float--wrench" filter="url(#cardShadow)">
+          <rect x="0" y="0" width="76" height="76" rx="20" fill="url(#badgeCard)" stroke="#CBE0DD" strokeWidth="2" />
+          <path d="M47 21a11 11 0 0 0-14 14L20 48a4.5 4.5 0 0 0 6.4 6.4l13-13A11 11 0 0 0 53 27l-6 6-4.5-4.5 6-6Z" fill="#C93F12" stroke="#9B2D0B" strokeWidth="2" strokeLinejoin="round" />
+          <circle cx="24" cy="51" r="2.5" fill="#FFFFFF" />
+        </g>
       </g>
 
       {/* Floating verified check badge (bottom left) */}
-      <g filter="url(#cardShadow)" transform="translate(78 242)">
-        <rect x="0" y="0" width="66" height="66" rx="18" fill="url(#badgeCard)" stroke="#CBE0DD" strokeWidth="2" />
-        <circle cx="33" cy="33" r="18" fill="#168F4A" />
-        <path d="m25 33 5.5 5.5L41 27.5" fill="none" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+      <g transform="translate(78 242)">
+        <g className="hero-badge-float hero-badge-float--check" filter="url(#cardShadow)">
+          <rect x="0" y="0" width="66" height="66" rx="18" fill="url(#badgeCard)" stroke="#CBE0DD" strokeWidth="2" />
+          <circle cx="33" cy="33" r="18" fill="#168F4A" />
+          <path d="m25 33 5.5 5.5L41 27.5" fill="none" stroke="#FFFFFF" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
       </g>
 
       {/* Subtle sparkle accents */}
@@ -169,17 +173,17 @@ function WashingMachineArt() {
   );
 }
 
-function Header() {
+function Header({ activeSection, scrollProgress }) {
   const { t, format } = useLanguage();
   return (
     <header className="site-header" id="top">
       <div className="header-inner wrap">
         <Logo />
         <nav className="desktop-nav" aria-label={t.accessibility.primaryNavigation}>
-          <a href="#services">{t.nav.services}</a>
-          <a href="#brands">{t.nav.brands}</a>
-          <a href="#areas">{t.nav.areas}</a>
-          <a href="#faq">{t.nav.faq}</a>
+          <a href="#services" className={activeSection === 'services' ? 'is-active' : undefined}>{t.nav.services}</a>
+          <a href="#brands" className={activeSection === 'brands' ? 'is-active' : undefined}>{t.nav.brands}</a>
+          <a href="#areas" className={activeSection === 'areas' ? 'is-active' : undefined}>{t.nav.areas}</a>
+          <a href="#faq" className={activeSection === 'faq' ? 'is-active' : undefined}>{t.nav.faq}</a>
         </nav>
         <div className="header-actions">
           <LanguageToggle />
@@ -190,6 +194,7 @@ function Header() {
           </CallLink>
         </div>
       </div>
+      <div className="scroll-progress" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
     </header>
   );
 }
@@ -328,7 +333,7 @@ function Steps() {
           <h2 id="steps-heading">{t.steps.title}</h2>
           <span className="steps-arrow" aria-hidden="true"><Icon name="arrow" /></span>
         </div>
-        <ol className="timeline">
+        <ol className="timeline" data-reveal>
           {t.steps.items.map((step, index) => (
             <li className="timeline-item" key={index} data-reveal>
               <span className="timeline-number">0{index + 1}</span>
@@ -356,10 +361,12 @@ function ServiceAreas() {
         </div>
         <div className="area-coverage-card" data-reveal>
           <div className="area-coverage-content">
-            <span className="area-pin"><Icon name="pin" /></span>
-            <p className="eyebrow">{t.areas.coverageLabel}</p>
-            <h3>{format('{serviceArea}')}</h3>
-            <p className="area-note"><Icon name="check" />{t.areas.note}</p>
+            <div>
+              <span className="area-pin"><Icon name="pin" /></span>
+              <p className="eyebrow">{t.areas.coverageLabel}</p>
+              <h3>{format('{serviceArea}')}</h3>
+              <p className="area-note"><Icon name="check" />{t.areas.note}</p>
+            </div>
             <WhatsAppAction className="button button--whatsapp">{t.areas.messageAction}<Icon name="message" /></WhatsAppAction>
           </div>
           <ul className="area-localities" aria-label={t.areas.coverageLabel}>
@@ -438,7 +445,13 @@ function Faq() {
           <p className="eyebrow">{t.faq.eyebrow}</p>
           <h2 id="faq-heading">{t.faq.title}</h2>
           <p>{t.faq.intro}</p>
-          <CallLink className="text-link"><Icon name="phone" />{t.callShort}<Icon name="arrow" /></CallLink>
+          <div className="faq-aside-card">
+            <p className="faq-aside-meta"><Icon name="clock" />{format(t.hero.open)}</p>
+            <div className="faq-aside-actions">
+              <CallLink className="button button--small button--call"><Icon name="phone" />{format(t.callPhone, { phone: business.phoneDisplay })}</CallLink>
+              <WhatsAppAction className="button button--small button--whatsapp"><Icon name="message" />{t.whatsappShort}</WhatsAppAction>
+            </div>
+          </div>
         </div>
         <div className="faq-list" data-reveal>
           {t.faq.items.map((item, index) => {
@@ -522,9 +535,50 @@ function App() {
   const { language, t, format } = useLanguage();
   const reducedMotion = useReducedMotion();
   const chatButtonRef = useRef(null);
+  const didDragLauncherRef = useRef(false);
   const [chatOpen, setChatOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState('');
+  const [launcherPos, setLauncherPos] = useState(null);
   const [legalOpen, setLegalOpen] = useState(null);
   const [whatsAppRequest, setWhatsAppRequest] = useState(null);
+
+  const handleLauncherPointerDown = useCallback((event) => {
+    if (event.button !== 0 && event.pointerType === 'mouse') return;
+    const button = chatButtonRef.current;
+    if (!button) return;
+    const rect = button.getBoundingClientRect();
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const originX = rect.left;
+    const originY = rect.top;
+    didDragLauncherRef.current = false;
+    let latestPos = null;
+
+    const onMove = (moveEvent) => {
+      const dx = moveEvent.clientX - startX;
+      const dy = moveEvent.clientY - startY;
+      if (!didDragLauncherRef.current && Math.hypot(dx, dy) < 5) return;
+      didDragLauncherRef.current = true;
+      const maxX = Math.max(12, window.innerWidth - rect.width - 12);
+      const maxY = Math.max(12, window.innerHeight - rect.height - 12);
+      latestPos = {
+        x: Math.min(Math.max(12, originX + dx), maxX),
+        y: Math.min(Math.max(12, originY + dy), maxY),
+      };
+      setLauncherPos(latestPos);
+    };
+
+    const onUp = () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+    };
+
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+  }, []);
 
   const closeChat = useCallback(() => {
     setChatOpen(false);
@@ -541,6 +595,38 @@ function App() {
 
   useEffect(() => {
     initializeTracking();
+  }, []);
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll <= 0) {
+        setScrollProgress(0);
+        return;
+      }
+      setScrollProgress(Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)));
+    };
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return undefined;
+    const sectionIds = ['services', 'brands', 'areas', 'faq'];
+    const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+    if (!sections.length) return undefined;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActiveSection(entry.target.id);
+      });
+    }, { rootMargin: '-35% 0px -50% 0px' });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -569,7 +655,7 @@ function App() {
       <div className="hero-bubbles" aria-hidden="true">
         {Array.from({ length: 10 }, (_, i) => <span className="hero-bubble" key={i} />)}
       </div>
-      <Header />
+      <Header activeSection={activeSection} scrollProgress={scrollProgress} />
       <main id="main-content">
         <Hero />
         <TrustStrip />
@@ -589,10 +675,19 @@ function App() {
         ref={chatButtonRef}
         className={`chat-launcher${chatOpen ? ' chat-launcher--open' : ''}`}
         type="button"
+        style={launcherPos ? { left: `${launcherPos.x}px`, top: `${launcherPos.y}px`, right: 'auto', bottom: 'auto' } : undefined}
         aria-label={chatOpen ? t.chatbot.close : t.chatbot.open}
         aria-expanded={chatOpen}
         aria-controls="faq-chat-panel"
-        onClick={() => (chatOpen ? closeChat() : setChatOpen(true))}
+        onPointerDown={handleLauncherPointerDown}
+        onClick={() => {
+          if (didDragLauncherRef.current) {
+            didDragLauncherRef.current = false;
+            return;
+          }
+          if (chatOpen) closeChat();
+          else setChatOpen(true);
+        }}
       >
         {chatOpen ? <span aria-hidden="true">×</span> : <Icon name="chat" />}
       </button>
