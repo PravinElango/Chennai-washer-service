@@ -8,7 +8,6 @@ import { WhatsAppComposerContext } from './context/WhatsAppComposerContext.jsx';
 import Icon from './components/Icon.jsx';
 import Logo from './components/Logo.jsx';
 import LegalModal from './components/LegalModal.jsx';
-import LanguageToggle from './components/LanguageToggle.jsx';
 import WhatsAppAction from './components/WhatsAppAction.jsx';
 import WhatsAppRequest from './components/WhatsAppRequest.jsx';
 
@@ -186,7 +185,6 @@ function Header({ activeSection, scrollProgress }) {
           <a href="#faq" className={activeSection === 'faq' ? 'is-active' : undefined}>{t.nav.faq}</a>
         </nav>
         <div className="header-actions">
-          <LanguageToggle />
           <CallLink className="button button--small button--call">
             <Icon name="phone" />
             <span className="header-call-full">{format(t.callPhone, { phone: business.phoneDisplay })}</span>
@@ -318,29 +316,6 @@ function BrandMarquee() {
       </div>
       <div className="wrap">
         <p className="disclaimer-line" data-reveal>{format(t.brands.disclaimer)}</p>
-      </div>
-    </section>
-  );
-}
-
-function Steps() {
-  const { t, format } = useLanguage();
-  return (
-    <section className="section section-paper" aria-labelledby="steps-heading">
-      <div className="wrap steps-layout">
-        <div className="section-heading section-heading--left" data-reveal>
-          <p className="eyebrow">{t.steps.eyebrow}</p>
-          <h2 id="steps-heading">{t.steps.title}</h2>
-          <span className="steps-arrow" aria-hidden="true"><Icon name="arrow" /></span>
-        </div>
-        <ol className="timeline" data-reveal>
-          {t.steps.items.map((step, index) => (
-            <li className="timeline-item" key={index} data-reveal>
-              <span className="timeline-number">0{index + 1}</span>
-              <div><h3>{format(step.title)}</h3><p>{format(step.body)}</p></div>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );
@@ -652,9 +627,6 @@ function App() {
     <WhatsAppComposerContext.Provider value={openWhatsAppRequest}>
       <>
       <a className="skip-link" href="#main-content">{t.skip}</a>
-      <div className="hero-bubbles" aria-hidden="true">
-        {Array.from({ length: 10 }, (_, i) => <span className="hero-bubble" key={i} />)}
-      </div>
       <Header activeSection={activeSection} scrollProgress={scrollProgress} />
       <main id="main-content">
         <Hero />
@@ -662,7 +634,6 @@ function App() {
         <Services />
         <Symptoms />
         <BrandMarquee />
-        <Steps />
         <ServiceAreas />
         <WhyChooseUs />
         <RequestGuide />
