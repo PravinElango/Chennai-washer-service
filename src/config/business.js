@@ -22,18 +22,18 @@ export const business = {
     taDisplay: 'டாப்-லோட், ஃப்ரண்ட்-லோட், செமி-ஆட்டோமேட்டிக் மற்றும் முழு ஆட்டோமேட்டிக்',
   },
   address: {
-    street: 'No. 10, Perumal Koil Street, SV Koil Street',
+    street: 'No.14, Perumal Koil Street, Shanthi Valluvar Nagar, Oragaram',
     locality: 'Ambattur',
     city: 'Chennai',
     region: 'Tamil Nadu',
     postalCode: '600053',
     country: 'IN',
-    full: 'No. 10, Perumal Koil Street, SV Koil Street, Ambattur, Chennai, Tamil Nadu 600053',
+    full: 'No.14, Perumal Koil Street, Shanthi Valluvar Nagar, Oragaram, Ambattur, Chennai, Tamil Nadu – 600053, India.',
   },
   // TODO: client to confirm
   email: '',
   showEmail: false,
-  showUdyam: true,
+  showUdyam: false,
   udyamNumber: 'UDYAM-TN-24-0022232',
   seo: {
     title: 'Washing Machine Repair in {city} | {availabilitySeo} Home Service | {name}',

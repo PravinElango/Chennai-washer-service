@@ -19,7 +19,7 @@ function getInitialLanguage() {
 }
 
 export function LanguageProvider({ children }) {
-  const [language, setLanguage] = useState(getInitialLanguage);
+  const [language, setLanguage] = useState('en');
   const dictionary = dictionaries[language];
 
   useEffect(() => {

@@ -60,28 +60,6 @@
 .section-heading--left > p:last-child { margin-inline: 0; }
 
 .hero { position: relative; overflow: hidden; }
-.hero-bubbles { position: fixed; z-index: 30; inset: 0; overflow: hidden; pointer-events: none; }
-.hero-bubble { position: absolute; bottom: -80px; border: 1.5px solid rgba(26, 138, 143, .36); border-radius: 50%; background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .42) 0%, rgba(168, 237, 234, .1) 50%, rgba(244, 182, 222, .2) 82%, rgba(26, 138, 143, .28) 100%); box-shadow: inset 4px 4px 12px rgba(255, 255, 255, .85), inset -4px -4px 12px rgba(26, 138, 143, .34), inset 0 0 16px rgba(244, 182, 222, .32), 0 6px 16px rgba(8, 58, 66, .08); opacity: 0; animation: bubble-rise 12s ease-in infinite; will-change: transform, opacity; }
-.hero-bubble::before { position: absolute; top: 15%; left: 18%; width: 28%; height: 15%; transform: rotate(-32deg); border-radius: 50%; background: rgba(255, 255, 255, .9); filter: blur(.4px); content: ''; }
-.hero-bubble::after { position: absolute; right: 16%; bottom: 16%; width: 12%; height: 12%; border-radius: 50%; background: rgba(255, 255, 255, .55); content: ''; }
-.hero-bubble:nth-child(1) { left: 5%; width: 32px; height: 32px; animation-duration: 11s; animation-delay: 0s; }
-.hero-bubble:nth-child(2) { left: 15%; width: 52px; height: 52px; animation-duration: 14s; animation-delay: 2s; }
-.hero-bubble:nth-child(3) { left: 27%; width: 28px; height: 28px; animation-duration: 9.5s; animation-delay: 4s; }
-.hero-bubble:nth-child(4) { left: 40%; width: 44px; height: 44px; animation-duration: 13s; animation-delay: 1s; }
-.hero-bubble:nth-child(5) { left: 53%; width: 34px; height: 34px; animation-duration: 10.5s; animation-delay: 5s; }
-.hero-bubble:nth-child(6) { left: 63%; width: 62px; height: 62px; animation-duration: 15s; animation-delay: .5s; }
-.hero-bubble:nth-child(7) { left: 73%; width: 38px; height: 38px; animation-duration: 12s; animation-delay: 3.2s; }
-.hero-bubble:nth-child(8) { left: 82%; width: 48px; height: 48px; animation-duration: 13.5s; animation-delay: 6s; }
-.hero-bubble:nth-child(9) { left: 90%; width: 30px; height: 30px; animation-duration: 10s; animation-delay: 2.5s; }
-.hero-bubble:nth-child(10) { left: 94%; width: 56px; height: 56px; animation-duration: 16s; animation-delay: 4.5s; }
-@keyframes bubble-rise {
-  0% { transform: translateY(0) translateX(0) scale(.85); opacity: 0; }
-  12% { opacity: .68; }
-  50% { transform: translateY(-55vh) translateX(16px) scale(1); opacity: .58; }
-  88% { opacity: .35; }
-  100% { transform: translateY(-115vh) translateX(-12px) scale(1.08); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .hero-bubbles { display: none; } }
 .hero-inner { display: grid; min-height: 526px; grid-template-columns: minmax(0, 1.04fr) minmax(360px, .96fr); align-items: center; gap: clamp(18px, 3.5vw, 52px); padding-block: 54px 64px; }
 .hero-copy { position: relative; z-index: 1; max-width: 640px; }
 .hero-copy h1 { max-width: 690px; margin-bottom: 20px; font-size: clamp(38px, 5vw, 58px); line-height: 1.12; }
@@ -229,7 +207,7 @@
 .faq-aside-meta { display: flex; align-items: center; gap: 7px; margin: 0 0 14px; color: var(--teal-900); font-size: 12px; font-weight: 700; }
 .faq-aside-meta svg { width: 15px; height: 15px; flex: 0 0 auto; color: var(--teal-700); }
 .faq-aside-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.faq-aside-actions .button { flex: 1 1 140px; }
+.faq-aside-actions .button { flex: 1 1 175px; white-space: nowrap; }
 .faq-list { border-top: 1px solid var(--line); }
 .faq-item { border-bottom: 1px solid var(--line); }
 .faq-item summary { display: flex; min-height: 60px; align-items: center; justify-content: space-between; gap: 18px; padding: 13px 8px; border-radius: 10px; color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.5; list-style: none; cursor: pointer; transition: background-color .18s ease; }

@@ -4,7 +4,6 @@ import { useLanguage } from '../../i18n/LanguageContext.jsx';
 import { useReducedMotion } from '../../hooks/useReducedMotion.js';
 import { useFocusTrap } from '../../hooks/useFocusTrap.js';
 import { trackConversion } from '../../utils/analytics.js';
-import LanguageToggle from '../LanguageToggle.jsx';
 import Icon from '../Icon.jsx';
 import WhatsAppAction from '../WhatsAppAction.jsx';
 
@@ -96,8 +95,6 @@ export default function Chatbot({ onClose }) {
           <div><p>{business.name}</p><h2 id="chat-title">{t.chatbot.title}</h2></div>
         </div>
         <div className="chat-tools">
-          <span className="sr-only">{t.chatbot.panelLanguage}</span>
-          <LanguageToggle compact />
           <button type="button" className="chat-close" aria-label={t.chatbot.close} onClick={close}><span aria-hidden="true">×</span></button>
         </div>
       </div>
