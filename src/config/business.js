@@ -1,8 +1,8 @@
 export const business = {
   name: 'Chennai Service Centre',
   tagline: 'Independent washing machine repair, Chennai',
-  domain: 'chennaiwashercre.in',
-  siteUrl: 'https://chennaiwashercre.in',
+  domain: 'www.chennai-service.in',
+  siteUrl: 'https://www.chennai-service.in',
   phoneDisplay: '80568 83860',
   phoneHref: 'tel:+918056883860',
   whatsappBase: 'https://wa.me/918056883860',
