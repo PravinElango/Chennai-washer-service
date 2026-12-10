@@ -6,10 +6,10 @@ const replaceTokens = (value) => value
   .replaceAll('{name}', business.name)
   .replaceAll('{phone}', business.phoneDisplay)
   .replaceAll('{serviceArea}', business.serviceArea)
-  .replaceAll('{availability}', business.availability)
-  .replaceAll('{availabilitySeo}', business.availability.replace('×', 'x'))
+  .replaceAll('{availability}', business.callHours)
+  .replaceAll('{availabilitySeo}', business.callHours.replace('×', 'x'))
   .replaceAll('{city}', business.address.city)
-  .replaceAll('{machineTypesMeta}', `${business.machineTypes.en[0].toLowerCase()}, ${business.machineTypes.en[1].toLowerCase()} and ${business.machineTypes.en[2].toLowerCase()}`);
+  .replaceAll('{machineTypesMeta}', `${business.machineTypes.en[0]}, ${business.machineTypes.en[1].toLowerCase()} and ${business.machineTypes.en[2].toLowerCase()}`);
 const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 
 const title = replaceTokens(business.seo.title);
@@ -29,12 +29,12 @@ const localBusiness = {
     addressCountry: business.address.country,
   },
   areaServed: { '@type': 'City', name: business.address.city },
-  openingHoursSpecification: [{
+  openingHoursSpecification: business.callHours ? [{
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
     opens: '00:00',
     closes: '23:59',
-  }],
+  }] : undefined,
 };
 const schemaJson = JSON.stringify(localBusiness);
 const schemaHash = createHash('sha256').update(schemaJson).digest('base64');
@@ -63,15 +63,15 @@ if (!index.includes('<!-- SEO_HEAD_START -->') || !index.includes('<!-- SEO_HEAD
 await writeFile(indexPath, index.replace(/<!-- SEO_HEAD_START -->[\s\S]*?<!-- SEO_HEAD_END -->/, head));
 
 await writeFile(new URL('../public/robots.txt', import.meta.url), `User-agent: *\nAllow: /\nSitemap: ${business.siteUrl}/sitemap.xml\n`);
-await writeFile(new URL('../public/sitemap.xml', import.meta.url), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${business.siteUrl}/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>\n</urlset>\n`);
+await writeFile(new URL('../public/sitemap.xml', import.meta.url), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${business.siteUrl}/</loc></url>\n  <url><loc>${business.siteUrl}/about</loc></url>\n  <url><loc>${business.siteUrl}/contact</loc></url>\n  <url><loc>${business.siteUrl}/privacy-policy</loc></url>\n  <url><loc>${business.siteUrl}/terms</loc></url>\n  <url><loc>${business.siteUrl}/refund-policy</loc></url>\n  <url><loc>${business.siteUrl}/warranty-policy</loc></url>\n</urlset>\n`);
 const trackingEnabled = Boolean(process.env.VITE_GADS_ID?.trim());
 const scriptSources = ["'self'", `'sha256-${schemaHash}'`];
 const imageSources = ["'self'", 'data:'];
 const connectSources = ["'self'"];
 if (trackingEnabled) {
   scriptSources.push('https://www.googletagmanager.com');
-  imageSources.push('https://www.google-analytics.com', 'https://www.googletagmanager.com', 'https://googleads.g.doubleclick.net');
-  connectSources.push('https://www.google-analytics.com', 'https://www.googletagmanager.com', 'https://www.googleadservices.com', 'https://googleads.g.doubleclick.net', 'https://pagead2.googlesyndication.com');
+  imageSources.push('https://www.google-analytics.com', 'https://www.googletagmanager.com', 'https://googleads.g.doubleclick.net', 'https://www.google.com', 'https://www.google.co.in');
+  connectSources.push('https://www.google-analytics.com', 'https://www.googletagmanager.com', 'https://www.googleadservices.com', 'https://googleads.g.doubleclick.net', 'https://pagead2.googlesyndication.com', 'https://www.google.com', 'https://www.google.co.in');
 }
 const policy = [
   "default-src 'self'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'", "object-src 'none'",

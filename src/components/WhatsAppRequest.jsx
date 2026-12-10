@@ -1,5 +1,4 @@
 import { useMemo, useRef, useState } from 'react';
-import { business } from '../config/business.js';
 import { brands } from '../config/brands.js';
 import { useFocusTrap } from '../hooks/useFocusTrap.js';
 import { useLanguage } from '../i18n/LanguageContext.jsx';

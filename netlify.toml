@@ -5,6 +5,17 @@
 [build.environment]
   NODE_VERSION = "20"
 
+[[redirects]]
+  from = "https://chennai-service.netlify.app/*"
+  to = "https://www.chennai-service.in/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]
