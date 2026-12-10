@@ -7,8 +7,8 @@ import { initializeTracking, trackConversion } from './utils/analytics.js';
 import { WhatsAppComposerContext } from './context/WhatsAppComposerContext.jsx';
 import Icon from './components/Icon.jsx';
 import Logo from './components/Logo.jsx';
-import LegalModal from './components/LegalModal.jsx';
 import WhatsAppAction from './components/WhatsAppAction.jsx';
+import LegalPage from './components/LegalPages.jsx';
 import WhatsAppRequest from './components/WhatsAppRequest.jsx';
 
 const Chatbot = lazy(() => import('./components/Chatbot/Chatbot.jsx'));
@@ -16,6 +16,79 @@ const Chatbot = lazy(() => import('./components/Chatbot/Chatbot.jsx'));
 const serviceIcons = ['repair', 'setup', 'spin', 'drop', 'power', 'sound', 'panel', 'door'];
 const trustIcons = ['clock', 'pin', 'brands', 'check'];
 const whyIcons = ['clock', 'pin', 'brands', 'setup', 'message'];
+const aboutIcons = ['home', 'shield', 'pin', 'message'];
+
+const KNOWN_ROUTES = ['/', '/about', '/contact', '/privacy-policy', '/terms', '/refund-policy', '/warranty-policy'];
+const SITE_ORIGIN = business.siteUrl;
+const contactLine = business.showEmail ? `Email ${business.email}. ` : '';
+const ROUTE_META = {
+  '/about': {
+    title: `About Us | ${business.name}`,
+    description: `${business.name} is operated by ${business.legalName}, an independent washing machine repair and home service covering ${business.serviceArea}. Call or WhatsApp ${business.phoneDisplay}.`,
+  },
+  '/contact': {
+    title: `Contact Us | ${business.name}`,
+    description: `Call or WhatsApp ${business.phoneDisplay} for washing machine repair in ${business.address.city}. ${contactLine}Service coverage: ${business.serviceArea}.`,
+  },
+  '/privacy-policy': {
+    title: `Privacy Policy | ${business.name}`,
+    description: `How ${business.name} handles your information when you use the WhatsApp request composer and this website.`,
+  },
+  '/terms': {
+    title: `Terms & Conditions | ${business.name}`,
+    description: `Terms for washing machine repair, installation and uninstallation services from ${business.name}.`,
+  },
+  '/refund-policy': {
+    title: `Cancellation & Refund Policy | ${business.name}`,
+    description: `Cancellation and refund information for washing machine service bookings with ${business.name}.`,
+  },
+  '/warranty-policy': {
+    title: `Service & Spare-Parts Warranty Policy | ${business.name}`,
+    description: `Warranty coverage, duration and exclusions for repairs and spare parts from ${business.name}.`,
+  },
+};
+const NOT_FOUND_META = {
+  title: `Page Not Found | ${business.name}`,
+  description: `The page you requested is not available on ${business.name}.`,
+};
+
+const machineTypesMeta = `${business.machineTypes.en[0]}, ${business.machineTypes.en[1].toLowerCase()} and ${business.machineTypes.en[2].toLowerCase()}`;
+
+function replaceSeoTokens(value) {
+  return value
+    .replaceAll('{name}', business.name)
+    .replaceAll('{phone}', business.phoneDisplay)
+    .replaceAll('{serviceArea}', business.serviceArea)
+    .replaceAll('{availability}', business.callHours)
+    .replaceAll('{availabilitySeo}', business.callHours.replace('×', 'x'))
+    .replaceAll('{city}', business.address.city)
+    .replaceAll('{machineTypesMeta}', machineTypesMeta);
+}
+
+const HOME_META = {
+  title: replaceSeoTokens(business.seo.title),
+  description: replaceSeoTokens(business.seo.description),
+};
+
+function setMetaTag(attribute, key, content) {
+  let element = document.head.querySelector(`meta[${attribute}="${key}"]`);
+  if (!element) {
+    element = document.createElement('meta');
+    element.setAttribute(attribute, key);
+    document.head.appendChild(element);
+  }
+  element.setAttribute('content', content);
+}
+
+function setCanonicalHref(href) {
+  let element = document.head.querySelector('link[rel="canonical"]');
+  if (!element) {
+    element = document.createElement('link');
+    element.setAttribute('rel', 'canonical');
+    document.head.appendChild(element);
+  }
+  element.setAttribute('href', href);
+}
 
 function ActionLink({ kind, href, children, className, ariaLabel, onClick }) {
   const { t, format } = useLanguage();
@@ -172,7 +245,7 @@ function WashingMachineArt() {
   );
 }
 
-function Header({ activeSection, scrollProgress }) {
+function Header({ activeSection, scrollProgress, route }) {
   const { t, format } = useLanguage();
   return (
     <header className="site-header" id="top">
@@ -181,8 +254,8 @@ function Header({ activeSection, scrollProgress }) {
         <nav className="desktop-nav" aria-label={t.accessibility.primaryNavigation}>
           <a href="#services" className={activeSection === 'services' ? 'is-active' : undefined}>{t.nav.services}</a>
           <a href="#brands" className={activeSection === 'brands' ? 'is-active' : undefined}>{t.nav.brands}</a>
-          <a href="#areas" className={activeSection === 'areas' ? 'is-active' : undefined}>{t.nav.areas}</a>
-          <a href="#faq" className={activeSection === 'faq' ? 'is-active' : undefined}>{t.nav.faq}</a>
+          <a href="/about" className={route === '/about' ? 'is-active' : undefined}>{t.nav.about}</a>
+          <a href="#contact" className={activeSection === 'contact' ? 'is-active' : undefined}>{t.nav.contact}</a>
         </nav>
         <div className="header-actions">
           <CallLink className="button button--small button--call">
@@ -192,7 +265,7 @@ function Header({ activeSection, scrollProgress }) {
           </CallLink>
         </div>
       </div>
-      <div className="scroll-progress" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
+      <progress className="scroll-progress" value={scrollProgress} max="100" aria-hidden="true" />
     </header>
   );
 }
@@ -212,8 +285,6 @@ function Hero() {
           </div>
           <div className="hero-bottomline">
             <span className="availability-badge"><Icon name="clock" />{format(t.hero.open)}</span>
-            {business.showUdyam && <span className="availability-badge msme-badge"><Icon name="shield" />{t.hero.msme}</span>}
-            <span className="independence-note"><Icon name="check" />{t.hero.independent}</span>
           </div>
         </div>
         <div className="hero-visual" data-reveal><WashingMachineArt /></div>
@@ -224,13 +295,10 @@ function Hero() {
 
 function TrustStrip() {
   const { t, format } = useLanguage();
-  const trustItems = business.showUdyam
-    ? [...t.trust.slice(0, 3), t.hero.msme]
-    : t.trust;
   return (
     <div className="trust-strip" aria-label={format(t.hero.eyebrow)}>
       <div className="trust-inner wrap">
-        {trustItems.map((item, index) => (
+        {t.trust.map((item, index) => (
           <div className="trust-item" key={index}><span className="trust-icon"><Icon name={trustIcons[index]} /></span><span>{format(item)}</span></div>
         ))}
       </div>
@@ -314,6 +382,9 @@ function BrandMarquee() {
           );
         })}
       </div>
+      <ul className="sr-only">
+        {brands.map((brand, i) => <li key={i}>{brand}</li>)}
+      </ul>
       <div className="wrap">
         <p className="disclaimer-line" data-reveal>{format(t.brands.disclaimer)}</p>
       </div>
@@ -363,10 +434,33 @@ function ServiceAreas() {
   );
 }
 
+function About() {
+  const { t, format } = useLanguage();
+  return (
+    <section className="section section-paper" id="about" aria-labelledby="about-heading">
+      <div className="wrap">
+        <div className="section-heading" data-reveal>
+          <p className="eyebrow">{t.about.eyebrow}</p>
+          <h2 id="about-heading">{format(t.about.title)}</h2>
+          <p>{format(t.about.intro)}</p>
+        </div>
+        <div className="about-grid">
+          {t.about.items.map((item, index) => (
+            <article className="why-item" key={index} data-reveal>
+              <span className="why-icon"><Icon name={aboutIcons[index]} /></span>
+              <div><h3>{format(item.title)}</h3><p>{format(item.body)}</p></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function WhyChooseUs() {
   const { t, format } = useLanguage();
   return (
-    <section className="section section-paper" aria-labelledby="why-heading">
+    <section className="section section-paper" id="why" aria-labelledby="why-heading">
       <div className="wrap">
         <div className="section-heading" data-reveal>
           <p className="eyebrow">{t.why.eyebrow}</p>
@@ -454,7 +548,7 @@ function FinalCta() {
         <div className="final-cta-copy">
           <p className="eyebrow eyebrow--light">{t.finalCta.eyebrow}</p>
           <h2 id="final-cta-heading">{t.finalCta.title}</h2>
-          <p>{format(t.finalCta.sub)}{business.showUdyam ? ` · ${t.hero.msme}` : ''}</p>
+          <p>{format(t.finalCta.sub)}</p>
         </div>
         <div className="final-cta-actions">
           <CallLink className="button button--call button--large"><Icon name="phone" />{format(t.finalCta.call, { phone: business.phoneDisplay })}</CallLink>
@@ -465,27 +559,32 @@ function FinalCta() {
   );
 }
 
-function Footer({ onOpenLegal }) {
+function Footer() {
   const { t, format } = useLanguage();
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" id="contact">
       <div className="wrap footer-main">
         <div className="footer-brand-column">
           <Logo />
-          <p className="footer-availability"><Icon name="clock" />{format(t.footer.open, { availability: business.availability })}</p>
-          {business.showUdyam && <p className="udyam-line"><Icon name="shield" />{t.hero.msme}</p>}
+          <p className="footer-availability"><Icon name="clock" />{format(t.footer.open, { availability: business.callHours })}</p>
           <p className="footer-note">{t.footer.taglineNote}</p>
         </div>
         <div className="footer-details">
           <h2>{t.footer.contactLabel}</h2>
-          <div className="footer-detail-row"><Icon name="pin" /><div><span>{t.footer.address}</span><address>{business.address.full}</address></div></div>
+          <div className="footer-detail-row"><Icon name="pin" /><div><span>{t.footer.address}</span><address>{business.address.full.replace(`, ${business.address.city} ${business.address.postalCode}`, '')}<br />{business.address.city} {business.address.postalCode}</address></div></div>
           <div className="footer-detail-row"><Icon name="message" /><div><span>{t.footer.call} / {t.footer.whatsapp}</span><p><CallLink>{business.phoneDisplay}</CallLink></p></div></div>
           {business.showEmail && <div className="footer-detail-row"><Icon name="arrow" /><div><span>{t.footer.email}</span><p><a href={`mailto:${business.email}`}>{business.email}</a></p></div></div>}
         </div>
         <div className="footer-legal-links">
           <h2>{t.footer.legalLabel}</h2>
-          <button type="button" onClick={() => onOpenLegal('privacy')}>{t.footer.privacy}<Icon name="arrow" /></button>
-          <button type="button" onClick={() => onOpenLegal('terms')}>{t.footer.terms}<Icon name="arrow" /></button>
+          <a href="/privacy-policy">
+            <span>{t.footer.privacy}</span>
+            <Icon name="arrow" />
+          </a>
+          <a href="/terms">
+            <span>{t.footer.terms}</span>
+            <Icon name="arrow" />
+          </a>
         </div>
       </div>
       <div className="wrap footer-bottom">
@@ -506,66 +605,79 @@ function StickyMobileBar() {
   );
 }
 
+function NotFound() {
+  const { t, format } = useLanguage();
+  return (
+    <section className="section section-paper" aria-labelledby="not-found-heading">
+      <div className="wrap">
+        <h1 id="not-found-heading">Page not found</h1>
+        <p>The page you requested is not available. Use the links below to return to the home page or contact us directly.</p>
+        <div className="hero-actions">
+          <a className="button button--call" href="/"><Icon name="arrow" />Back to home</a>
+          <CallLink className="button button--call"><Icon name="phone" />{format(t.callPhone, { phone: business.phoneDisplay })}</CallLink>
+          <WhatsAppAction className="button button--whatsapp"><Icon name="message" />{t.whatsappShort}</WhatsAppAction>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function App() {
-  const { language, t, format } = useLanguage();
+  const { t, format } = useLanguage();
   const reducedMotion = useReducedMotion();
   const chatButtonRef = useRef(null);
-  const didDragLauncherRef = useRef(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState('');
-  const [launcherPos, setLauncherPos] = useState(null);
-  const [legalOpen, setLegalOpen] = useState(null);
-  const [whatsAppRequest, setWhatsAppRequest] = useState(null);
-
-  const handleLauncherPointerDown = useCallback((event) => {
-    if (event.button !== 0 && event.pointerType === 'mouse') return;
-    const button = chatButtonRef.current;
-    if (!button) return;
-    const rect = button.getBoundingClientRect();
-    const startX = event.clientX;
-    const startY = event.clientY;
-    const originX = rect.left;
-    const originY = rect.top;
-    didDragLauncherRef.current = false;
-    let latestPos = null;
-
-    const onMove = (moveEvent) => {
-      const dx = moveEvent.clientX - startX;
-      const dy = moveEvent.clientY - startY;
-      if (!didDragLauncherRef.current && Math.hypot(dx, dy) < 5) return;
-      didDragLauncherRef.current = true;
-      const maxX = Math.max(12, window.innerWidth - rect.width - 12);
-      const maxY = Math.max(12, window.innerHeight - rect.height - 12);
-      latestPos = {
-        x: Math.min(Math.max(12, originX + dx), maxX),
-        y: Math.min(Math.max(12, originY + dy), maxY),
-      };
-      setLauncherPos(latestPos);
+  const normalizeRoute = (p) => {
+    if (!p) return '/';
+    const clean = p.split('?')[0].split('#')[0].replace(/\/+$/, '');
+    return clean === '' ? '/' : clean;
+  };
+  const [route, setRoute] = useState(() => (typeof window !== 'undefined' ? normalizeRoute(window.location.pathname) : '/'));
+  useEffect(() => {
+    const onPop = () => setRoute(normalizeRoute(window.location.pathname));
+    const onHash = () => { if (window.location.pathname === '/' || window.location.pathname === '') setRoute('/'); };
+    window.addEventListener('popstate', onPop);
+    window.addEventListener('hashchange', onHash);
+    const onClick = (e) => {
+      const a = e.target.closest?.('a[href]');
+      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const href = a.getAttribute('href');
+      if (href?.startsWith('/')) {
+        e.preventDefault();
+        const target = normalizeRoute(href);
+        window.history.pushState({}, '', target);
+        setRoute(target);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else if (href?.startsWith('#') && window.location.pathname !== '/') {
+        e.preventDefault();
+        window.history.pushState({}, '', `/${href}`);
+        setRoute('/');
+      }
     };
-
-    const onUp = () => {
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('pointerup', onUp);
-      window.removeEventListener('pointercancel', onUp);
-    };
-
-    window.addEventListener('pointermove', onMove);
-    window.addEventListener('pointerup', onUp);
-    window.addEventListener('pointercancel', onUp);
+    document.addEventListener('click', onClick);
+    return () => { window.removeEventListener('popstate', onPop); window.removeEventListener('hashchange', onHash); document.removeEventListener('click', onClick); };
   }, []);
+
+  useEffect(() => {
+    if (route !== '/' || !window.location.hash) return undefined;
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (!target) return undefined;
+    const frame = window.requestAnimationFrame(() => target.scrollIntoView());
+    return () => window.cancelAnimationFrame(frame);
+  }, [route]);
 
   const closeChat = useCallback(() => {
     setChatOpen(false);
     window.requestAnimationFrame(() => chatButtonRef.current?.focus());
   }, []);
 
-  const openLegal = useCallback((which) => setLegalOpen(which), []);
-  const closeLegal = useCallback(() => setLegalOpen(null), []);
   const openWhatsAppRequest = useCallback(({ problem = null, area = null } = {}) => {
     setChatOpen(false);
     setWhatsAppRequest({ problem, area });
   }, []);
+  const [whatsAppRequest, setWhatsAppRequest] = useState(null);
   const closeWhatsAppRequest = useCallback(() => setWhatsAppRequest(null), []);
 
   useEffect(() => {
@@ -592,7 +704,7 @@ function App() {
 
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return undefined;
-    const sectionIds = ['services', 'brands', 'areas', 'faq'];
+    const sectionIds = ['services', 'brands', 'about', 'contact'];
     const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
     if (!sections.length) return undefined;
     const observer = new IntersectionObserver((entries) => {
@@ -602,7 +714,7 @@ function App() {
     }, { rootMargin: '-35% 0px -50% 0px' });
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [route]);
 
   useEffect(() => {
     const elements = document.querySelectorAll('[data-reveal]:not(.is-visible)');
@@ -621,41 +733,59 @@ function App() {
     }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
-  }, [reducedMotion, language]);
+  }, [reducedMotion, route]);
+
+  useEffect(() => {
+    const isKnown = route === '/' || Object.prototype.hasOwnProperty.call(ROUTE_META, route);
+    const meta = isKnown ? (route === '/' ? HOME_META : ROUTE_META[route]) : NOT_FOUND_META;
+    const path = route === '/' ? '/' : route;
+    const canonicalHref = isKnown ? `${SITE_ORIGIN}${path}` : `${SITE_ORIGIN}/`;
+    document.title = meta.title;
+    setMetaTag('name', 'description', meta.description);
+    setCanonicalHref(canonicalHref);
+    setMetaTag('property', 'og:title', meta.title);
+    setMetaTag('property', 'og:description', meta.description);
+    setMetaTag('property', 'og:url', canonicalHref);
+    setMetaTag('name', 'twitter:title', meta.title);
+    setMetaTag('name', 'twitter:description', meta.description);
+  }, [route]);
 
   return (
     <WhatsAppComposerContext.Provider value={openWhatsAppRequest}>
       <>
       <a className="skip-link" href="#main-content">{t.skip}</a>
-      <Header activeSection={activeSection} scrollProgress={scrollProgress} />
+      <Header activeSection={activeSection} scrollProgress={scrollProgress} route={route} />
       <main id="main-content">
+        {route === '/' ? (
+          <>
         <Hero />
         <TrustStrip />
         <Services />
         <Symptoms />
         <BrandMarquee />
+        <About />
         <ServiceAreas />
         <WhyChooseUs />
         <RequestGuide />
         <Faq />
         <FinalCta />
+          </>
+        ) : KNOWN_ROUTES.includes(route) ? (
+          <LegalPage route={route} />
+        ) : (
+          <NotFound />
+        )}
       </main>
-      <Footer onOpenLegal={openLegal} />
+      <Footer />
       <StickyMobileBar />
       <button
         ref={chatButtonRef}
         className={`chat-launcher${chatOpen ? ' chat-launcher--open' : ''}`}
         type="button"
-        style={launcherPos ? { left: `${launcherPos.x}px`, top: `${launcherPos.y}px`, right: 'auto', bottom: 'auto' } : undefined}
         aria-label={chatOpen ? t.chatbot.close : t.chatbot.open}
         aria-expanded={chatOpen}
         aria-controls="faq-chat-panel"
-        onPointerDown={handleLauncherPointerDown}
         onClick={() => {
-          if (didDragLauncherRef.current) {
-            didDragLauncherRef.current = false;
-            return;
-          }
           if (chatOpen) closeChat();
           else setChatOpen(true);
         }}
@@ -663,7 +793,6 @@ function App() {
         {chatOpen ? <span aria-hidden="true">×</span> : <Icon name="chat" />}
       </button>
       {chatOpen && <Suspense fallback={null}><Chatbot onClose={closeChat} /></Suspense>}
-      {legalOpen && <LegalModal kind={legalOpen} onClose={closeLegal} />}
       {whatsAppRequest && <WhatsAppRequest initialProblem={whatsAppRequest.problem} initialArea={whatsAppRequest.area} onClose={closeWhatsAppRequest} />}
       </>
     </WhatsAppComposerContext.Provider>

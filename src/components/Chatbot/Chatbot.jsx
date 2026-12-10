@@ -14,51 +14,10 @@ export default function Chatbot({ onClose }) {
   const timerRef = useRef(null);
   const [openIndex, setOpenIndex] = useState(null);
   const [typingIndex, setTypingIndex] = useState(null);
-  const [panelPos, setPanelPos] = useState(null);
   const close = useCallback(() => onClose(), [onClose]);
   useFocusTrap(true, panelRef, close);
 
   useEffect(() => () => window.clearTimeout(timerRef.current), []);
-
-  const resetPanelPos = useCallback((event) => {
-    if (event.target.closest('button')) return;
-    setPanelPos(null);
-  }, []);
-
-  const handleHeaderPointerDown = useCallback((event) => {
-    if (event.button !== 0 && event.pointerType === 'mouse') return;
-    if (event.target.closest('button')) return;
-    const panel = panelRef.current;
-    if (!panel) return;
-    const rect = panel.getBoundingClientRect();
-    const startX = event.clientX;
-    const startY = event.clientY;
-    const originX = rect.left;
-    const originY = rect.top;
-    let latestPos = null;
-
-    const onMove = (moveEvent) => {
-      const dx = moveEvent.clientX - startX;
-      const dy = moveEvent.clientY - startY;
-      const maxX = Math.max(8, window.innerWidth - rect.width - 8);
-      const maxY = Math.max(8, window.innerHeight - rect.height - 8);
-      latestPos = {
-        x: Math.min(Math.max(8, originX + dx), maxX),
-        y: Math.min(Math.max(8, originY + dy), maxY),
-      };
-      setPanelPos(latestPos);
-    };
-
-    const onUp = () => {
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('pointerup', onUp);
-      window.removeEventListener('pointercancel', onUp);
-    };
-
-    window.addEventListener('pointermove', onMove);
-    window.addEventListener('pointerup', onUp);
-    window.addEventListener('pointercancel', onUp);
-  }, []);
 
   const questions = t.chatbot.questions;
   const ask = (questionIndex) => {
@@ -87,9 +46,8 @@ export default function Chatbot({ onClose }) {
       aria-labelledby="chat-title"
       ref={panelRef}
       tabIndex="-1"
-      style={panelPos ? { left: `${panelPos.x}px`, top: `${panelPos.y}px`, right: 'auto', bottom: 'auto' } : undefined}
     >
-      <div className="chat-header" onPointerDown={handleHeaderPointerDown} onDoubleClick={resetPanelPos}>
+      <div className="chat-header">
         <div className="chat-heading">
           <span className="chat-avatar"><Icon name="message" /></span>
           <div><p>{business.name}</p><h2 id="chat-title">{t.chatbot.title}</h2></div>

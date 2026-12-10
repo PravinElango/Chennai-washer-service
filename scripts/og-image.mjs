@@ -31,7 +31,7 @@ const svg = `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http:/
   <path d="M506 278h520" stroke="#D9E4E3" stroke-width="3"/>
   <text x="505" y="239" fill="#0B2A30" font-family="Arial,sans-serif" font-size="48" font-weight="700">${label}</text>
   <text x="505" y="340" fill="#0F5C63" font-family="Arial,sans-serif" font-size="38" font-weight="700">Washing machine repair</text>
-  <text x="505" y="407" fill="#4A6368" font-family="Arial,sans-serif" font-size="27">${safeText(business.serviceArea)} · ${safeText(business.availability)}</text>
+  <text x="505" y="407" fill="#4A6368" font-family="Arial,sans-serif" font-size="27">${safeText(business.serviceArea)} · ${safeText(business.callHours)}</text>
   <rect x="505" y="447" width="370" height="4" rx="2" fill="#C93F12"/>
 </svg>`;
 

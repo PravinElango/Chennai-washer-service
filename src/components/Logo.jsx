@@ -13,7 +13,6 @@ export default function Logo() {
       </svg>
       <span className="brand-copy">
         <span className="brand-name">{business.name}</span>
-        <span className="brand-tagline">{business.tagline}</span>
       </span>
     </a>
   );

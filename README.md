@@ -1,6 +1,6 @@
-# Chennai Service Centre
+# Chennai Service
 
-A bilingual, frontend-only landing page for washing machine repair and installation in Chennai. It is built with React 18 and Vite, uses original SVG artwork, and is configured for Netlify deployment.
+An English-only, frontend-only website for washing machine repair and installation in Chennai. It is built with React 18 and Vite, uses original SVG artwork, and is configured for Netlify deployment.
 
 ## Run locally
 
@@ -25,10 +25,10 @@ The deployable site is written to `dist/`.
 - **Business details, phone links, address, availability, machine types, service coverage and SEO facts:** `src/config/business.js`. The listed street address is currently the client-supplied address.
 - **Brand chips and WhatsApp brand choices:** `src/config/brands.js`. The page lists the brands the client says are serviced. Names are plain text; manufacturer logos are not used.
 - **Customer reviews:** none are shown. Add only authentic, consented reviews; do not invent customer quotes or a customer count.
-- **English and Tamil copy:** `src/i18n/en.js` and `src/i18n/ta.js`. Keep the keys aligned. Language selection follows `?lang=ta` when supplied, then a browser preference when available, and otherwise English.
-- **Visual styling:** `src/styles/`. The page uses self-hosted Sora, Inter and Noto Sans Tamil font files.
+- **Site copy:** `src/i18n/en.js`.
+- **Visual styling:** `src/styles/`. The page uses self-hosted Sora and Inter font files.
 
-The privacy and terms text is a starting point and needs client/legal review. The Tamil wording also needs a Tamil speaker to proofread it.
+The privacy and terms text is a starting point and needs client/legal review.
 
 ## Google Ads tracking
 
@@ -42,6 +42,8 @@ VITE_GADS_WHATSAPP_LABEL=whatsapp-conversion-label
 
 Use the labels from the matching Google Ads conversion actions. The build generates `public/_headers`; when `VITE_GADS_ID` is present, its Content Security Policy permits the Google tag hosts and requests used by the tag. Review that generated policy against the current tag implementation before launch. If a future tag needs more hosts, add only those required hosts to the policy generator in `scripts/generate-seo.mjs`. Rebuild and deploy after changing the variables. The WhatsApp request composer keeps service choices in page memory only: it does not ask for a name, phone number, or full address, and does not save entries on this website. Continuing opens WhatsApp with a message for the user to review. The privacy text explains that an enabled Google tag may use cookies.
 
+Netlify may inject its Powered by Netlify badge in an inline frame. The strict CSP intentionally blocks the badge; if you want to remove its resulting console messages, turn it off in Project configuration → General → Powered by Netlify badge when your plan allows it. Do not weaken the site's CSP with `unsafe-inline` just to display the badge.
+
 ## Deploy to Netlify
 
 1. Import this repository into Netlify, or build with `npm run build` and publish the contents of `dist/`.
@@ -53,7 +55,7 @@ The site uses a canonical URL and sitemap from `business.siteUrl` in `src/config
 
 ## Content and policy review
 
-The layout, illustrations and component copy were made for this page; no reference-site logos or images are included. The English and Tamil copy was written for this site; have a Tamil speaker proofread the Tamil wording before launch. No customer reviews or customer-count claims are shown because none were supplied.
+The layout, illustrations and English copy were made for this page; no reference-site logos or images are included. No customer reviews or customer-count claims are shown because none were supplied.
 
 Google Ads reviews the usefulness and originality of the destination, the accuracy of claims, destination accessibility, business identity and how third-party marks are used. This implementation provides service details and direct contact actions, states that the business is independent, and shows no fabricated reviews or customer counts. Verify all client-supplied service and business details before publishing. A source-code review cannot promise that every external similarity checker will return zero matches or that an ad will be approved; final review also depends on the live destination, the ad account, advertiser verification, the ad text and the business documents.
 
@@ -69,11 +71,10 @@ Policy references:
 ## Pre-launch checklist
 
 - [ ] Confirm the business name, address, phone, coverage and stated availability against business records and the Ads advertiser identity.
-- [ ] Confirm the Udyam registration number and certificate address match this business before adding the number and setting `showUdyam: true`.
-- [ ] Add a verified business email and set `showEmail: true` if the client wants it public.
-- [ ] Confirm the exact street address (see the mismatch below).
+- [ ] Confirm the Udyam registration number, registered enterprise name and certificate address against business records before launch.
+- [ ] Verify `snkenterprises2021@gmail.com` receives mail before launch.
+- [ ] Confirm the address in `src/config/business.js` matches the business's verified records and advertising identity.
 - [ ] Publish customer reviews only when authentic text and permission to publish are available.
-- [ ] Have a Tamil speaker proofread all Tamil copy and the legal text.
 - [ ] Confirm the phone number answers calls and WhatsApp 24×7.
 - [ ] Confirm the final URL of the ad's landing page matches the domain in the ad.
 - [ ] Remove or redirect the old three websites so the ad account has one landing site only.
@@ -81,14 +82,12 @@ Policy references:
 - [ ] Run Lighthouse on the live URL and review the results.
 - [ ] Confirm the live page is accessible to users and Google Ads crawlers in the targeted locations.
 
-## Assumptions and open item
+## Assumptions and open items
 
-- The brief's supplied address is used in the site and structured data: No. 10, Perumal Koil Street, SV Koil Street, Ambattur, Chennai, Tamil Nadu 600053.
-- The Udyam certificate is reported to show a different address: No. 14, Perumal Koil Street, Shanthi Valluvar Nagar, Ambattur/Oragadam, 600053. Confirm which address belongs on the landing page and business profile before the campaign runs.
-- The phone number is assumed to support both calls and WhatsApp, and the stated 24×7 availability and Chennai-wide coverage are assumed to be accurate. Confirm these with the client.
-- The email is a placeholder pending client confirmation.
+- The address configured in `src/config/business.js` must be checked against the business's verified records and advertising identity before launch.
+- The phone number is listed as supporting calls and WhatsApp 24×7, and service availability is stated as 24×7 across Chennai.
+- The public contact email is `snkenterprises2021@gmail.com`.
 - No real customer reviews were supplied, so no reviews or customer-count claims are shown.
-- The Udyam claim and number are omitted because the reported certificate address differs from the site address. Add the number only after confirming the certificate belongs to this business and resolving the address.
-- The unconfirmed email is omitted from the public page until verified.
+- The displayed Udyam number and NIC activity code are based on the supplied certificate; confirm its details and address against business records before launch.
 - No analytics or advertising tag is assumed to be enabled until the client supplies the Ads ID and conversion labels.
 - The legal copy is a draft for client/legal review, not legal advice.
