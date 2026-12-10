@@ -2,7 +2,7 @@ import { en } from '../src/i18n/en.js';
 
 const allowedPlaceholders = new Set([
   'address', 'availability', 'availabilitySeo', 'brandCoverage', 'city',
-  'cityLocative', 'legalName', 'machineTypes', 'machineTypesMeta', 'name', 'phone',
+  'cityLocative', 'legalName', 'machineTypes', 'machineTypesMeta', 'name', 'phone', 'whatsapp',
   'area', 'brand', 'problem', 'question', 'serviceArea', 'symptom',
 ]);
 

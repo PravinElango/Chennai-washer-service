@@ -16,6 +16,7 @@ export function LanguageProvider({ children }) {
     format: (value, vars = {}) => Object.entries({
       name: business.name,
       phone: business.phoneDisplay,
+      whatsapp: business.whatsappDisplay,
       availability: business.callHours,
       serviceArea: business.serviceArea,
       city: business.address.city,
