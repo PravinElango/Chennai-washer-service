@@ -25,7 +25,7 @@ export const business = {
     country: 'IN',
     full: 'No. 20, MGR Salai, Kumaran Nagar, Avadi, Tiruvallur, Chennai 600071',
   },
-  email: 'snkenterprises2021@gmail.com',
+  email: 'Chennaiservices27@gmail.com',
   showEmail: true,
   showUdyam: true,
   udyamNumber: 'UDYAM-TN-24-0015603',
