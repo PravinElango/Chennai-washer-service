@@ -5,7 +5,9 @@ export const business = {
   siteUrl: 'https://www.chennai-service.in',
   phoneDisplay: '80568 83860',
   phoneHref: 'tel:+918056883860',
-  whatsappBase: 'https://wa.me/918056883860',
+  whatsappDisplay: '98400 16642',
+  whatsappHref: 'https://wa.me/919840016642',
+  whatsappBase: 'https://wa.me/919840016642',
   callHours: '24×7',
   visitHours: '24×7',
   serviceArea: 'All over Chennai',
@@ -33,6 +35,6 @@ export const business = {
   nicActivity: 'Repair and servicing of household appliances',
   seo: {
     title: 'Washing Machine Repair in {city} | Doorstep Home Service | {name}',
-    description: 'Washing machine repair and installation at your home, {serviceArea}, {availability}. {machineTypesMeta}. Call or WhatsApp {phone}.',
+    description: 'Washing machine repair and installation at your home, {serviceArea}, {availability}. {machineTypesMeta}. Call {phone} or WhatsApp {whatsapp}.',
   },
 };

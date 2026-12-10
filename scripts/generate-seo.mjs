@@ -5,6 +5,7 @@ import { business } from '../src/config/business.js';
 const replaceTokens = (value) => value
   .replaceAll('{name}', business.name)
   .replaceAll('{phone}', business.phoneDisplay)
+  .replaceAll('{whatsapp}', business.whatsappDisplay)
   .replaceAll('{serviceArea}', business.serviceArea)
   .replaceAll('{availability}', business.callHours)
   .replaceAll('{availabilitySeo}', business.callHours.replace('×', 'x'))
