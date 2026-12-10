@@ -1,6 +1,6 @@
-# Chennai Service Centre
+# Chennai Service
 
-An English-only, frontend-only landing page for washing machine repair and installation in Chennai. It is built with React 18 and Vite, uses original SVG artwork, and is configured for Netlify deployment.
+An English-only, frontend-only website for washing machine repair and installation in Chennai. It is built with React 18 and Vite, uses original SVG artwork, and is configured for Netlify deployment.
 
 ## Run locally
 
@@ -71,7 +71,7 @@ Policy references:
 ## Pre-launch checklist
 
 - [ ] Confirm the business name, address, phone, coverage and stated availability against business records and the Ads advertiser identity.
-- [ ] Confirm the Udyam registration number and certificate address match this business before adding the number and setting `showUdyam: true`.
+- [ ] Confirm the Udyam registration number, registered enterprise name and certificate address against business records before launch.
 - [ ] Verify `snkenterprises2021@gmail.com` receives mail before launch.
 - [ ] Confirm the address in `src/config/business.js` matches the business's verified records and advertising identity.
 - [ ] Publish customer reviews only when authentic text and permission to publish are available.
@@ -88,6 +88,6 @@ Policy references:
 - The phone number is listed as supporting calls and WhatsApp 24×7, and service availability is stated as 24×7 across Chennai.
 - The public contact email is `snkenterprises2021@gmail.com`.
 - No real customer reviews were supplied, so no reviews or customer-count claims are shown.
-- The Udyam claim and number are omitted until the registration and business details are verified.
+- The displayed Udyam number and NIC activity code are based on the supplied certificate; confirm its details and address against business records before launch.
 - No analytics or advertising tag is assumed to be enabled until the client supplies the Ads ID and conversion labels.
 - The legal copy is a draft for client/legal review, not legal advice.

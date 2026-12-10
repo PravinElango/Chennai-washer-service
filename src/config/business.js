@@ -1,5 +1,5 @@
 export const business = {
-  name: 'Chennai Service Centre',
+  name: 'Chennai Service',
   legalName: 'Sri Sai Venkat Enterprises',
   domain: 'www.chennai-service.in',
   siteUrl: 'https://www.chennai-service.in',
@@ -27,8 +27,10 @@ export const business = {
   },
   email: 'snkenterprises2021@gmail.com',
   showEmail: true,
-  showUdyam: false,
-  udyamNumber: 'UDYAM-TN-24-0022232',
+  showUdyam: true,
+  udyamNumber: 'UDYAM-TN-24-0015603',
+  nicCode: '95221',
+  nicActivity: 'Repair and servicing of household appliances',
   seo: {
     title: 'Washing Machine Repair in {city} | Doorstep Home Service | {name}',
     description: 'Washing machine repair and installation at your home, {serviceArea}, {availability}. {machineTypesMeta}. Call or WhatsApp {phone}.',

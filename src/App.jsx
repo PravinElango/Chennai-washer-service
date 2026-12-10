@@ -24,7 +24,7 @@ const contactLine = business.showEmail ? `Email ${business.email}. ` : '';
 const ROUTE_META = {
   '/about': {
     title: `About Us | ${business.name}`,
-    description: `Chennai Service Centre is operated by ${business.legalName}, an independent washing machine repair and home service covering ${business.serviceArea}. Call or WhatsApp ${business.phoneDisplay}.`,
+    description: `${business.name} is operated by ${business.legalName}, an independent washing machine repair and home service covering ${business.serviceArea}. Call or WhatsApp ${business.phoneDisplay}.`,
   },
   '/contact': {
     title: `Contact Us | ${business.name}`,
@@ -245,7 +245,7 @@ function WashingMachineArt() {
   );
 }
 
-function Header({ activeSection, scrollProgress }) {
+function Header({ activeSection, scrollProgress, route }) {
   const { t, format } = useLanguage();
   return (
     <header className="site-header" id="top">
@@ -254,7 +254,7 @@ function Header({ activeSection, scrollProgress }) {
         <nav className="desktop-nav" aria-label={t.accessibility.primaryNavigation}>
           <a href="#services" className={activeSection === 'services' ? 'is-active' : undefined}>{t.nav.services}</a>
           <a href="#brands" className={activeSection === 'brands' ? 'is-active' : undefined}>{t.nav.brands}</a>
-          <a href="#about" className={activeSection === 'about' ? 'is-active' : undefined}>{t.nav.about}</a>
+          <a href="/about" className={route === '/about' ? 'is-active' : undefined}>{t.nav.about}</a>
           <a href="#contact" className={activeSection === 'contact' ? 'is-active' : undefined}>{t.nav.contact}</a>
         </nav>
         <div className="header-actions">
@@ -285,7 +285,6 @@ function Hero() {
           </div>
           <div className="hero-bottomline">
             <span className="availability-badge"><Icon name="clock" />{format(t.hero.open)}</span>
-            {business.showUdyam && <span className="availability-badge msme-badge"><Icon name="shield" />{t.hero.msme}</span>}
           </div>
         </div>
         <div className="hero-visual" data-reveal><WashingMachineArt /></div>
@@ -296,13 +295,10 @@ function Hero() {
 
 function TrustStrip() {
   const { t, format } = useLanguage();
-  const trustItems = business.showUdyam
-    ? [...t.trust.slice(0, 3), t.hero.msme]
-    : t.trust;
   return (
     <div className="trust-strip" aria-label={format(t.hero.eyebrow)}>
       <div className="trust-inner wrap">
-        {trustItems.map((item, index) => (
+        {t.trust.map((item, index) => (
           <div className="trust-item" key={index}><span className="trust-icon"><Icon name={trustIcons[index]} /></span><span>{format(item)}</span></div>
         ))}
       </div>
@@ -552,7 +548,7 @@ function FinalCta() {
         <div className="final-cta-copy">
           <p className="eyebrow eyebrow--light">{t.finalCta.eyebrow}</p>
           <h2 id="final-cta-heading">{t.finalCta.title}</h2>
-          <p>{format(t.finalCta.sub)}{business.showUdyam ? ` · ${t.hero.msme}` : ''}</p>
+          <p>{format(t.finalCta.sub)}</p>
         </div>
         <div className="final-cta-actions">
           <CallLink className="button button--call button--large"><Icon name="phone" />{format(t.finalCta.call, { phone: business.phoneDisplay })}</CallLink>
@@ -571,7 +567,6 @@ function Footer() {
         <div className="footer-brand-column">
           <Logo />
           <p className="footer-availability"><Icon name="clock" />{format(t.footer.open, { availability: business.callHours })}</p>
-          {business.showUdyam && <p className="udyam-line"><Icon name="shield" />{t.hero.msme}</p>}
           <p className="footer-note">{t.footer.taglineNote}</p>
         </div>
         <div className="footer-details">
@@ -654,6 +649,7 @@ function App() {
         const target = normalizeRoute(href);
         window.history.pushState({}, '', target);
         setRoute(target);
+        window.scrollTo({ top: 0, behavior: 'instant' });
       } else if (href?.startsWith('#') && window.location.pathname !== '/') {
         e.preventDefault();
         window.history.pushState({}, '', `/${href}`);
@@ -758,7 +754,7 @@ function App() {
     <WhatsAppComposerContext.Provider value={openWhatsAppRequest}>
       <>
       <a className="skip-link" href="#main-content">{t.skip}</a>
-      <Header activeSection={activeSection} scrollProgress={scrollProgress} />
+      <Header activeSection={activeSection} scrollProgress={scrollProgress} route={route} />
       <main id="main-content">
         {route === '/' ? (
           <>
