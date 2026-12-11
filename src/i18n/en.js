@@ -1,6 +1,6 @@
 export const en = {
   pageTitle: 'Washing Machine Repair in {city} | {availabilitySeo} Home Service | {name}',
-  pageDescription: 'Washing machine repair and installation at your home, {serviceArea}, {availability}. {machineTypesMeta}. Call {phone} or WhatsApp {whatsapp}.',
+  pageDescription: 'Washing machine repair and installation at your home, {serviceArea}, {availability}. {machineTypesMeta}. Call {phone} or message us on WhatsApp.',
   skip: 'Skip to main content',
   nav: {
     home: 'Home',
@@ -79,7 +79,7 @@ export const en = {
       { title: 'Who we are', body: '{name} is operated by {legalName}.' },
       { title: 'Independent provider', body: 'We are not affiliated with, authorised by or an official service centre for any washing machine manufacturer. Brand names identify products only.' },
       { title: 'Where we serve', body: 'Our service area is {serviceArea}. Availability depends on the requested service and the appointment schedule.' },
-      { title: 'Talk before a visit', body: 'Call {phone} or WhatsApp {whatsapp} to discuss your machine and the applicable charges.' },
+      { title: 'Talk before a visit', body: 'Call {phone} or message us on WhatsApp to discuss your machine and the applicable charges.' },
     ],
   },
   why: {
