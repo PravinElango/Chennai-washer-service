@@ -23,11 +23,11 @@ const contactLine = business.showEmail ? `Email ${business.email}. ` : '';
 const ROUTE_META = {
   '/about': {
     title: `About Us | ${business.name}`,
-    description: `${business.name} (${business.registeredName}) is an independent washing-machine repair and maintenance service provider in ${business.address.city}. Call ${business.phoneDisplay} or message WhatsApp (${business.whatsappDisplay}).`,
+    description: `${business.name} (${business.registeredName}) is an independent washing-machine repair and maintenance service provider in ${business.address.city}. Call ${business.phoneDisplay} or message us on WhatsApp.`,
   },
   '/contact': {
     title: `Contact Us | ${business.name}`,
-    description: `Call ${business.phoneDisplay} or message WhatsApp (${business.whatsappDisplay}) for washing machine repair in ${business.address.city}. ${contactLine}Service area: ${business.serviceArea}.`,
+    description: `Call ${business.phoneDisplay} or message us on WhatsApp for washing machine repair in ${business.address.city}. ${contactLine}Service area: ${business.serviceArea}.`,
   },
   '/privacy-policy': {
     title: `Privacy Policy | ${business.name}`,
@@ -538,7 +538,7 @@ function Footer() {
           <h2>{t.footer.contactLabel}</h2>
           <div className="footer-detail-row"><Icon name="pin" /><div><span>{t.footer.address}</span><address>{business.address.full.replace(`, ${business.address.city} ${business.address.postalCode}`, '')}<br />{business.address.city} {business.address.postalCode}</address></div></div>
           <div className="footer-detail-row"><Icon name="phone" /><div><span>{t.footer.call}</span><p><CallLink>{business.phoneDisplay}</CallLink></p></div></div>
-          <div className="footer-detail-row"><Icon name="message" /><div><span>{t.footer.whatsapp}</span><p><WhatsAppAction>{business.whatsappDisplay}</WhatsAppAction></p></div></div>
+          <div className="footer-detail-row"><Icon name="message" /><div><span>{t.footer.whatsapp}</span><p><WhatsAppAction>{t.hero.whatsapp}</WhatsAppAction></p></div></div>
           {business.showEmail && <div className="footer-detail-row"><Icon name="arrow" /><div><span>{t.footer.email}</span><p><a href={`mailto:${business.email}`}>{business.email}</a></p></div></div>}
         </div>
         <div className="footer-legal-links">

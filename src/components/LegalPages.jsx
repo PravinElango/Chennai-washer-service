@@ -26,7 +26,7 @@ export default function LegalPage({ route }) {
             <section className="contact-note">
               <span className="contact-card-icon"><Icon name="setup" /></span>
               <h2>Washing machine service in {business.address.city}</h2>
-              <p>{business.name} provides repair and installation services for {business.machineTypes.enDisplay} washing machines. Call <a href={business.phoneHref}>{business.phoneDisplay}</a> or message WhatsApp (<a href={business.whatsappHref} target="_blank" rel="noopener noreferrer">{business.whatsappDisplay}</a>) to confirm service availability and discuss your machine.</p>
+              <p>{business.name} provides repair and installation services for {business.machineTypes.enDisplay} washing machines. Call <a href={business.phoneHref}>{business.phoneDisplay}</a> or <a href={business.whatsappHref} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a> to confirm service availability and discuss your machine.</p>
               <p>Visits depend on the requested service and appointment schedule.</p>
             </section>
           </div>
@@ -48,7 +48,7 @@ export default function LegalPage({ route }) {
             </section>
             <section className="privacy-card">
               <h2>Contact</h2>
-              <p>Call <a href={business.phoneHref}>{business.phoneDisplay}</a>, message WhatsApp (<a href={business.whatsappHref} target="_blank" rel="noopener noreferrer">{business.whatsappDisplay}</a>){business.showEmail && <>, or email <a href={`mailto:${business.email}`}>{business.email}</a></>}.</p>
+              <p>Call <a href={business.phoneHref}>{business.phoneDisplay}</a>, <a href={business.whatsappHref} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>{business.showEmail && <>, or email <a href={`mailto:${business.email}`}>{business.email}</a></>}.</p>
             </section>
           </div>
         </div>
@@ -72,8 +72,8 @@ export default function LegalPage({ route }) {
             </a>
             <a className="contact-card contact-card--link" href={business.whatsappHref} target="_blank" rel="noopener noreferrer">
               <span className="contact-card-icon"><Icon name="message" /></span>
-              <span className="contact-card-label">WhatsApp (separate channel)</span>
-              <strong>{business.whatsappDisplay}</strong>
+              <span className="contact-card-label">WhatsApp</span>
+              <strong>Chat on WhatsApp</strong>
               <span className="contact-card-note">Message us on WhatsApp to share machine details and check availability.</span>
             </a>
             {business.showEmail && (
@@ -100,7 +100,7 @@ export default function LegalPage({ route }) {
             <section className="contact-note">
               <span className="contact-card-icon"><Icon name="message" /></span>
               <h2>Before arranging a visit</h2>
-              <p>Contact us by phone ({business.phoneDisplay}) or WhatsApp ({business.whatsappDisplay}) to confirm service availability and ask about any applicable visit or inspection charges before scheduling.</p>
+              <p>Contact us by phone ({business.phoneDisplay}) or <a href={business.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a> to confirm service availability and ask about any applicable visit or inspection charges before scheduling.</p>
               <p>Repair estimates are communicated before work begins, and repairs proceed only after your approval. This website does not confirm appointments automatically online.</p>
             </section>
           </div>
@@ -121,7 +121,7 @@ export default function LegalPage({ route }) {
             <div className="privacy-content">
               <section className="privacy-card">
                 <h2>Information you provide</h2>
-                <p>This website does not submit or store booking details. Its WhatsApp request composer prepares a message in your browser; you choose whether to open WhatsApp ({business.whatsappDisplay}) and send it. When you call ({business.phoneDisplay}), email, or message us, you may choose to share your name, contact details, service address, appliance information, and a description of the issue.</p>
+                <p>This website does not submit or store booking details. Its WhatsApp request composer prepares a message in your browser; you choose whether to open WhatsApp and send it. When you call ({business.phoneDisplay}), email, or message us on WhatsApp, you may choose to share your name, contact details, service address, appliance information, and a description of the issue.</p>
               </section>
               <section className="privacy-card">
                 <h2>How we use information</h2>
@@ -154,7 +154,7 @@ export default function LegalPage({ route }) {
                 <p>Contact {business.name} about your information or to request an update.</p>
                 {business.showEmail && <a href={`mailto:${business.email}`}>{business.email}</a>}
                 <a href={business.phoneHref}>Call: {business.phoneDisplay}</a>
-                <a href={business.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp: {business.whatsappDisplay}</a>
+                <a href={business.whatsappHref} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
               </div>
             </aside>
           </div>
@@ -178,7 +178,7 @@ export default function LegalPage({ route }) {
             </section>
             <section className="privacy-card">
               <h2>Pricing, estimates, and approval</h2>
-              <p>Customers may contact us by phone (<a href={business.phoneHref}>{business.phoneDisplay}</a>) or WhatsApp (<a href={business.whatsappHref} target="_blank" rel="noopener noreferrer">{business.whatsappDisplay}</a>) for a service enquiry. Any applicable visit or inspection charges are communicated before the visit is confirmed.</p>
+              <p>Customers may contact us by phone (<a href={business.phoneHref}>{business.phoneDisplay}</a>) or <a href={business.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a> for a service enquiry. Any applicable visit or inspection charges are communicated before the visit is confirmed.</p>
               <p>After inspecting the appliance, repair estimates are communicated before work begins. Repairs proceed only after customer approval, and any applicable additional charges are explained before you agree.</p>
             </section>
             <section className="privacy-card">
@@ -191,7 +191,7 @@ export default function LegalPage({ route }) {
             </section>
             <section className="privacy-card">
               <h2>Contact</h2>
-              <p>For service questions, call <a href={business.phoneHref}>{business.phoneDisplay}</a>, message WhatsApp (<a href={business.whatsappHref} target="_blank" rel="noopener noreferrer">{business.whatsappDisplay}</a>){business.showEmail && <>, or email <a href={`mailto:${business.email}`}>{business.email}</a></>}.</p>
+              <p>For service questions, call <a href={business.phoneHref}>{business.phoneDisplay}</a>, <a href={business.whatsappHref} target="_blank" rel="noopener noreferrer">message us on WhatsApp</a>{business.showEmail && <>, or email <a href={`mailto:${business.email}`}>{business.email}</a></>}.</p>
             </section>
           </div>
         </div>
@@ -210,7 +210,7 @@ export default function LegalPage({ route }) {
           <div className="privacy-content about-content">
             <section className="privacy-card">
               <h2>Requesting a cancellation</h2>
-              <p>You can request to cancel or reschedule a service visit by calling <a href={business.phoneHref}>{business.phoneDisplay}</a>, messaging WhatsApp (<a href={business.whatsappHref} target="_blank" rel="noopener noreferrer">{business.whatsappDisplay}</a>){business.showEmail && <>, or emailing <a href={`mailto:${business.email}`}>{business.email}</a></>}.</p>
+              <p>You can request to cancel or reschedule a service visit by calling <a href={business.phoneHref}>{business.phoneDisplay}</a>, <a href={business.whatsappHref} target="_blank" rel="noopener noreferrer">messaging us on WhatsApp</a>{business.showEmail && <>, or emailing <a href={`mailto:${business.email}`}>{business.email}</a></>}.</p>
             </section>
             <section className="privacy-card">
               <h2>When cancellation is accepted</h2>
@@ -230,7 +230,7 @@ export default function LegalPage({ route }) {
             </section>
             <section className="privacy-card">
               <h2>Contact for refund requests</h2>
-              <p>To request a cancellation or refund, contact us with your booking details by phone at <a href={business.phoneHref}>{business.phoneDisplay}</a>, on WhatsApp at <a href={business.whatsappHref} target="_blank" rel="noopener noreferrer">{business.whatsappDisplay}</a>{business.showEmail && <>, or by email at <a href={`mailto:${business.email}`}>{business.email}</a></>}.</p>
+              <p>To request a cancellation or refund, contact us with your booking details by phone at <a href={business.phoneHref}>{business.phoneDisplay}</a>, <a href={business.whatsappHref} target="_blank" rel="noopener noreferrer">on WhatsApp</a>{business.showEmail && <>, or by email at <a href={`mailto:${business.email}`}>{business.email}</a></>}.</p>
             </section>
           </div>
         </div>
@@ -265,7 +265,7 @@ export default function LegalPage({ route }) {
             </section>
             <section className="privacy-card">
               <h2>Requesting warranty assistance</h2>
-              <p>If an issue recurs on a covered repair, contact us by phone at <a href={business.phoneHref}>{business.phoneDisplay}</a>, on WhatsApp at <a href={business.whatsappHref} target="_blank" rel="noopener noreferrer">{business.whatsappDisplay}</a>{business.showEmail && <>, or by email at <a href={`mailto:${business.email}`}>{business.email}</a></>} with your service details so we can review and assist.</p>
+              <p>If an issue recurs on a covered repair, contact us by phone at <a href={business.phoneHref}>{business.phoneDisplay}</a>, <a href={business.whatsappHref} target="_blank" rel="noopener noreferrer">on WhatsApp</a>{business.showEmail && <>, or by email at <a href={`mailto:${business.email}`}>{business.email}</a></>} with your service details so we can review and assist.</p>
             </section>
           </div>
         </div>

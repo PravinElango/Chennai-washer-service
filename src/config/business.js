@@ -26,6 +26,6 @@ export const business = {
   showEmail: true,
   seo: {
     title: 'Washing Machine Repair in {city} | Independent Home Service | {name}',
-    description: 'Independent washing machine repair and installation at your home in {city}. {machineTypesMeta}. Call {phone} or message us on WhatsApp ({whatsapp}) to check availability.',
+    description: 'Independent washing machine repair and installation at your home in {city}. {machineTypesMeta}. Call {phone} or message us on WhatsApp to check availability.',
   },
 };
