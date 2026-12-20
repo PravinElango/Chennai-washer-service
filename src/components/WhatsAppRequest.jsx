@@ -1,12 +1,13 @@
 import { useMemo, useRef, useState } from 'react';
 import { brands } from '../config/brands.js';
+import { business } from '../config/business.js';
 import { useFocusTrap } from '../hooks/useFocusTrap.js';
 import { useLanguage } from '../i18n/LanguageContext.jsx';
 import { buildWhatsAppLink } from '../utils/links.js';
 import { trackConversion } from '../utils/analytics.js';
 
 export default function WhatsAppRequest({ initialProblem, initialArea, onClose }) {
-  const { t } = useLanguage();
+  const { t, format } = useLanguage();
   const dialogRef = useRef(null);
   const [service, setService] = useState('repair');
   const [brand, setBrand] = useState('');
@@ -42,14 +43,14 @@ export default function WhatsAppRequest({ initialProblem, initialArea, onClose }
       >
         <div className="whatsapp-request-header">
           <div>
-            <p className="eyebrow">{t.whatsappComposer.eyebrow}</p>
+            <p className="eyebrow">{format(t.whatsappComposer.eyebrow)}</p>
             <h2 id="whatsapp-request-title">{t.whatsappComposer.title}</h2>
           </div>
           <button className="request-close" type="button" onClick={onClose} aria-label={t.whatsappComposer.close}>
             <span aria-hidden="true">×</span>
           </button>
         </div>
-        <p className="whatsapp-request-intro">{t.whatsappComposer.intro}</p>
+        <p className="whatsapp-request-intro">{format(t.whatsappComposer.intro)}</p>
 
         <div className="request-fields">
           <label className="request-field">
@@ -108,7 +109,7 @@ export default function WhatsAppRequest({ initialProblem, initialArea, onClose }
           <span>{t.whatsappComposer.previewLabel}</span>
           <p>{message}</p>
         </div>
-        <p className="whatsapp-request-note" id="whatsapp-request-note">{t.whatsappComposer.privacyNote}</p>
+        <p className="whatsapp-request-note" id="whatsapp-request-note">{format(t.whatsappComposer.privacyNote)}</p>
         <div className="whatsapp-request-actions">
           <a
             className="button button--whatsapp"
@@ -117,7 +118,7 @@ export default function WhatsAppRequest({ initialProblem, initialArea, onClose }
             rel="noopener noreferrer"
             onClick={() => trackConversion('whatsapp')}
           >
-            {t.whatsappComposer.continue}
+            {format(t.whatsappComposer.continue)}
           </a>
           <button className="request-cancel" type="button" onClick={onClose}>{t.whatsappComposer.close}</button>
         </div>

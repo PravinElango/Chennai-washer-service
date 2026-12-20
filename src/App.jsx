@@ -1,6 +1,5 @@
 import { Suspense, lazy, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { business } from './config/business.js';
-import { brands } from './config/brands.js';
 import { useLanguage } from './i18n/LanguageContext.jsx';
 import { useReducedMotion } from './hooks/useReducedMotion.js';
 import { initializeTracking, trackConversion } from './utils/analytics.js';
@@ -24,11 +23,11 @@ const contactLine = business.showEmail ? `Email ${business.email}. ` : '';
 const ROUTE_META = {
   '/about': {
     title: `About Us | ${business.name}`,
-    description: `${business.name} is operated by ${business.legalName}, an independent washing machine repair and home service covering ${business.serviceArea}. Call ${business.phoneDisplay} or message us on WhatsApp.`,
+    description: `${business.name} (${business.registeredName}) is an independent washing-machine repair and maintenance service provider in ${business.address.city}. Call ${business.phoneDisplay} or message us on WhatsApp.`,
   },
   '/contact': {
     title: `Contact Us | ${business.name}`,
-    description: `Call ${business.phoneDisplay} or message us on WhatsApp for washing machine repair in ${business.address.city}. ${contactLine}Service coverage: ${business.serviceArea}.`,
+    description: `Call ${business.phoneDisplay} or message us on WhatsApp for washing machine repair in ${business.address.city}. ${contactLine}Service area: ${business.serviceArea}.`,
   },
   '/privacy-policy': {
     title: `Privacy Policy | ${business.name}`,
@@ -57,11 +56,10 @@ const machineTypesMeta = `${business.machineTypes.en[0]}, ${business.machineType
 function replaceSeoTokens(value) {
   return value
     .replaceAll('{name}', business.name)
+    .replaceAll('{registeredName}', business.registeredName)
     .replaceAll('{phone}', business.phoneDisplay)
     .replaceAll('{whatsapp}', business.whatsappDisplay)
     .replaceAll('{serviceArea}', business.serviceArea)
-    .replaceAll('{availability}', business.callHours)
-    .replaceAll('{availabilitySeo}', business.callHours.replace('×', 'x'))
     .replaceAll('{city}', business.address.city)
     .replaceAll('{machineTypesMeta}', machineTypesMeta);
 }
@@ -254,9 +252,9 @@ function Header({ activeSection, scrollProgress, route }) {
         <Logo />
         <nav className="desktop-nav" aria-label={t.accessibility.primaryNavigation}>
           <a href="#services" className={activeSection === 'services' ? 'is-active' : undefined}>{t.nav.services}</a>
-          <a href="#brands" className={activeSection === 'brands' ? 'is-active' : undefined}>{t.nav.brands}</a>
+          <a href="#why" className={activeSection === 'why' ? 'is-active' : undefined}>{t.nav.howItWorks}</a>
           <a href="/about" className={route === '/about' ? 'is-active' : undefined}>{t.nav.about}</a>
-          <a href="#contact" className={activeSection === 'contact' ? 'is-active' : undefined}>{t.nav.contact}</a>
+          <a href="/contact" className={route === '/contact' ? 'is-active' : undefined}>{t.nav.contact}</a>
         </nav>
         <div className="header-actions">
           <CallLink className="button button--small button--call">
@@ -278,7 +276,7 @@ function Hero() {
       <div className="hero-inner wrap">
         <div className="hero-copy" data-reveal>
           <p className="eyebrow"><span className="eyebrow-mark" />{format(t.hero.eyebrow)}</p>
-          <h1 id="hero-heading">{t.hero.title}</h1>
+          <h1 id="hero-heading">{format(t.hero.title)}</h1>
           <p className="hero-lede">{format(t.hero.body)}</p>
           <div className="hero-actions">
             <CallLink className="button button--call"><Icon name="phone" />{format(t.hero.call, { phone: business.phoneDisplay })}</CallLink>
@@ -358,41 +356,6 @@ function Symptoms() {
   );
 }
 
-function BrandMarquee() {
-  const { t, format } = useLanguage();
-  const midpoint = Math.ceil(brands.length / 2);
-  const rows = [brands.slice(0, midpoint), brands.slice(midpoint)];
-  return (
-    <section className="section brand-section section-aqua-soft" id="brands" aria-labelledby="brands-heading">
-      <div className="wrap">
-        <div className="section-heading" data-reveal>
-          <p className="eyebrow">{t.brands.eyebrow}</p>
-          <h2 id="brands-heading">{t.brands.title}</h2>
-        </div>
-      </div>
-      <div className="brand-marquee wrap" tabIndex="0" role="group" aria-label={t.brands.listLabel}>
-        {rows.map((row, rowIndex) => {
-          const half = [...row, ...row, ...row, ...row];
-          return (
-            <div className={`marquee-row${rowIndex ? ' marquee-row--reverse' : ''}`} key={rowIndex} aria-hidden="true">
-              <div className="marquee-track">
-                {half.map((brand, i) => <span className="brand-chip" key={`a-${i}`}>{brand}</span>)}
-                {half.map((brand, i) => <span className="brand-chip" key={`b-${i}`}>{brand}</span>)}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      <ul className="sr-only">
-        {brands.map((brand, i) => <li key={i}>{brand}</li>)}
-      </ul>
-      <div className="wrap">
-        <p className="disclaimer-line" data-reveal>{format(t.brands.disclaimer)}</p>
-      </div>
-    </section>
-  );
-}
-
 function ServiceAreas() {
   const { t, format } = useLanguage();
   const openWhatsAppRequest = useContext(WhatsAppComposerContext);
@@ -453,6 +416,7 @@ function About() {
             </article>
           ))}
         </div>
+        <p className="disclaimer-line" data-reveal>{format(t.brands.disclaimer)}</p>
       </div>
     </section>
   );
@@ -567,17 +531,26 @@ function Footer() {
       <div className="wrap footer-main">
         <div className="footer-brand-column">
           <Logo />
-          <p className="footer-availability"><Icon name="clock" />{format(t.footer.open, { availability: business.callHours })}</p>
+          <p className="footer-availability"><Icon name="clock" />{format(t.footer.open)}</p>
           <p className="footer-note">{t.footer.taglineNote}</p>
         </div>
         <div className="footer-details">
           <h2>{t.footer.contactLabel}</h2>
           <div className="footer-detail-row"><Icon name="pin" /><div><span>{t.footer.address}</span><address>{business.address.full.replace(`, ${business.address.city} ${business.address.postalCode}`, '')}<br />{business.address.city} {business.address.postalCode}</address></div></div>
-          <div className="footer-detail-row"><Icon name="message" /><div><span>{t.footer.call} / {t.footer.whatsapp}</span><p><CallLink>{business.phoneDisplay}</CallLink></p><p><WhatsAppAction>{t.hero.whatsapp}</WhatsAppAction></p></div></div>
+          <div className="footer-detail-row"><Icon name="phone" /><div><span>{t.footer.call}</span><p><CallLink>{business.phoneDisplay}</CallLink></p></div></div>
+          <div className="footer-detail-row"><Icon name="message" /><div><span>{t.footer.whatsapp}</span><p><WhatsAppAction>{t.hero.whatsapp}</WhatsAppAction></p></div></div>
           {business.showEmail && <div className="footer-detail-row"><Icon name="arrow" /><div><span>{t.footer.email}</span><p><a href={`mailto:${business.email}`}>{business.email}</a></p></div></div>}
         </div>
         <div className="footer-legal-links">
           <h2>{t.footer.legalLabel}</h2>
+          <a href="/about">
+            <span>{t.footer.about}</span>
+            <Icon name="arrow" />
+          </a>
+          <a href="/contact">
+            <span>{t.footer.contact}</span>
+            <Icon name="arrow" />
+          </a>
           <a href="/privacy-policy">
             <span>{t.footer.privacy}</span>
             <Icon name="arrow" />
@@ -586,11 +559,18 @@ function Footer() {
             <span>{t.footer.terms}</span>
             <Icon name="arrow" />
           </a>
+          <a href="/refund-policy">
+            <span>{t.footer.refund}</span>
+            <Icon name="arrow" />
+          </a>
+          <a href="/warranty-policy">
+            <span>{t.footer.warranty}</span>
+            <Icon name="arrow" />
+          </a>
         </div>
       </div>
       <div className="wrap footer-bottom">
-        <p>© {new Date().getFullYear()} {business.name}. {t.footer.rights}</p>
-          <p className="footer-disclaimer">{format(t.brands.disclaimer)}</p>
+        <p>© {new Date().getFullYear()} {business.name} ({business.registeredName}). {t.footer.rights}</p>
       </div>
     </footer>
   );
@@ -705,7 +685,7 @@ function App() {
 
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return undefined;
-    const sectionIds = ['services', 'brands', 'about', 'contact'];
+    const sectionIds = ['services', 'about', 'why', 'contact'];
     const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
     if (!sections.length) return undefined;
     const observer = new IntersectionObserver((entries) => {
@@ -724,6 +704,14 @@ function App() {
       elements.forEach((element) => element.classList.add('is-visible'));
       return undefined;
     }
+    const revealInView = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      elements.forEach((element) => {
+        const rect = element.getBoundingClientRect();
+        if (rect.top < vh + 80) element.classList.add('is-visible');
+      });
+    };
+    revealInView();
     const observer = new IntersectionObserver((entries, currentObserver) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -731,9 +719,17 @@ function App() {
           currentObserver.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
-    elements.forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    }, { threshold: 0.04, rootMargin: '0px 0px 40px 0px' });
+    elements.forEach((element) => {
+      if (!element.classList.contains('is-visible')) observer.observe(element);
+    });
+    const fallbackTimer = window.setTimeout(() => {
+      revealInView();
+    }, 350);
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      observer.disconnect();
+    };
   }, [reducedMotion, route]);
 
   useEffect(() => {
@@ -763,7 +759,6 @@ function App() {
         <TrustStrip />
         <Services />
         <Symptoms />
-        <BrandMarquee />
         <About />
         <ServiceAreas />
         <WhyChooseUs />

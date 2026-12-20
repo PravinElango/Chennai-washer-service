@@ -1,6 +1,6 @@
 export const business = {
   name: 'Chennai Service',
-  legalName: 'Sri Sai Venkat Enterprises',
+  registeredName: 'CHENNAI SERVICE',
   domain: 'www.chennai-service.in',
   siteUrl: 'https://www.chennai-service.in',
   phoneDisplay: '08056883860',
@@ -8,12 +8,7 @@ export const business = {
   whatsappDisplay: '98400 16642',
   whatsappHref: 'https://wa.me/919840016642',
   whatsappBase: 'https://wa.me/919840016642',
-  callHours: '24×7',
-  visitHours: '24×7',
-  serviceArea: 'All over Chennai',
-  brandCoverage: {
-    en: 'All brands we service',
-  },
+  serviceArea: 'Chennai',
   machineTypes: {
     en: ['Top-load', 'Front-load', 'Semi-automatic', 'Fully automatic'],
     enDisplay: 'top-load, front-load, semi-automatic and fully automatic',
@@ -29,12 +24,8 @@ export const business = {
   },
   email: 'Chennaiservices27@gmail.com',
   showEmail: true,
-  showUdyam: true,
-  udyamNumber: 'UDYAM-TN-24-0015603',
-  nicCode: '95221',
-  nicActivity: 'Repair and servicing of household appliances',
   seo: {
-    title: 'Washing Machine Repair in {city} | Doorstep Home Service | {name}',
-    description: 'Washing machine repair and installation at your home, {serviceArea}, {availability}. {machineTypesMeta}. Call {phone} or message us on WhatsApp.',
+    title: 'Washing Machine Repair in {city} | Independent Home Service | {name}',
+    description: 'Independent washing machine repair and installation at your home in {city}. {machineTypesMeta}. Call {phone} or message us on WhatsApp to check availability.',
   },
 };

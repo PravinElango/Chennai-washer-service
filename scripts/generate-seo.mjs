@@ -4,11 +4,10 @@ import { business } from '../src/config/business.js';
 
 const replaceTokens = (value) => value
   .replaceAll('{name}', business.name)
+  .replaceAll('{registeredName}', business.registeredName)
   .replaceAll('{phone}', business.phoneDisplay)
   .replaceAll('{whatsapp}', business.whatsappDisplay)
   .replaceAll('{serviceArea}', business.serviceArea)
-  .replaceAll('{availability}', business.callHours)
-  .replaceAll('{availabilitySeo}', business.callHours.replace('×', 'x'))
   .replaceAll('{city}', business.address.city)
   .replaceAll('{machineTypesMeta}', `${business.machineTypes.en[0]}, ${business.machineTypes.en[1].toLowerCase()} and ${business.machineTypes.en[2].toLowerCase()}`);
 const escapeHtml = (value) => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
@@ -19,7 +18,10 @@ const localBusiness = {
   '@context': 'https://schema.org',
   '@type': 'HomeAndConstructionBusiness',
   name: business.name,
+  legalName: business.registeredName,
+  description: 'Independent washing-machine repair and maintenance service provider in Chennai.',
   telephone: business.phoneHref.replace('tel:', ''),
+  email: business.email,
   url: `${business.siteUrl}/`,
   address: {
     '@type': 'PostalAddress',
@@ -30,12 +32,6 @@ const localBusiness = {
     addressCountry: business.address.country,
   },
   areaServed: { '@type': 'City', name: business.address.city },
-  openingHoursSpecification: business.callHours ? [{
-    '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-    opens: '00:00',
-    closes: '23:59',
-  }] : undefined,
 };
 const schemaJson = JSON.stringify(localBusiness);
 const schemaHash = createHash('sha256').update(schemaJson).digest('base64');
